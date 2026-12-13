@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youtopia</title>
+<meta name="description" content="Youtopia : YouTube raconté comme une ville. Data story de l'équipe Dataholics (ADA, EPFL CS-401).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%225%22 fill=%22%231F1C17%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia,serif%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23F3EEE4%22%3EY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <canvas id="city" aria-label="Vue en relief de la ville de Youtopia, avec le trophée au centre"></canvas>
+  <div class="cartouche">
+    <span class="sc">YouNiverse 2005–2019</span>
+    <h1>Youtopia</h1>
+    <p class="sub">En 2005, des millions d'inconnus fondent une ville qu'ils nomment Youtopia. En quatorze ans, certains sont restés avec leur petit appartement tandis que d'autres ont pu s'acheter de grandes maisons. Ce succès est-il réellement accessible à tous&nbsp;?</p>
+    <div class="rule"></div>
+    <p class="by">Une enquête de l'équipe Dataholics · EPFL, CS-401</p>
+  </div>
+  <svg class="rose" viewBox="-50 -50 100 100" aria-hidden="true">
+    <circle r="44" fill="none" stroke="#1F1C17" stroke-width=".8"/><circle r="38" fill="none" stroke="#1F1C17" stroke-width=".4"/>
+    <g fill="#1F1C17"><path d="M0-42 L5 0 L0 5 L-5 0Z"/><path d="M0 42 L5 0 L0-5 L-5 0Z" fill="#F3EEE4" stroke="#1F1C17" stroke-width=".7"/>
+    <path d="M42 0 L0 4 L-4 0 L0-4Z" fill="#A8832F"/><path d="M-42 0 L0 4 L4 0 L0-4Z" fill="#F3EEE4" stroke="#1F1C17" stroke-width=".7"/></g>
+    <g font-family="Times New Roman, serif" font-size="9" text-anchor="middle" fill="#1F1C17"><text y="-46">N</text><text y="53">S</text><text x="50" y="3" fill="#A8832F">E</text><text x="-50" y="3">O</text></g>
+  </svg>
+  <a class="cue" href="#prologue" aria-label="Descendre vers le prologue"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2v32M3 25l9 10 9-10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</header>
+<!-- ================= PROLOGUE ================= -->
+<section id="prologue">
+  <div class="chapter-head col" data-say="prologue">
+    <div class="num">Prologue</div>
+    <h2>Bienvenue à <i>Youtopia</i></h2>
+    <div class="orn">✦</div>
+  </div>
+  <div class="col">
+    <div class="robert-says"><p>Bonjour, et bienvenue&nbsp;! Je suis Robert Est, préfet de Youtopia, et c'est moi qui vous fais visiter la ville aujourd'hui. Notre ville a été fondée en 2005. Depuis, des habitants du monde entier s'y installent avec une promesse en poche : ici, n'importe qui peut réussir. Ma visite n'a qu'un but : vérifier si cette promesse est vraie.</p></div>
+
+    <p class="lede">Youtopia, c'est YouTube vu comme une ville. Chaque chaîne est un habitant, chaque catégorie un arrondissement. Pour la visiter, j'ai sous le bras le registre de la ville : le jeu de données <em class="k">YouNiverse</em>. Il décrit 136 470 chaînes anglophones : leur fiche, les métadonnées de leurs 73 millions de vidéos, leurs commentaires, et un suivi semaine par semaine, de 2015 à 2019, de leurs abonnés, de leurs vues et de leur nombre de vidéos.</p>
+
+    <div class="figures">
+      <div><div class="n">136 470</div><p>habitants recensés, c'est-à-dire des chaînes anglophones</p></div>
+      <div><div class="n">15</div><p>arrondissements, un par catégorie YouTube</p></div>
+      <div><div class="n">10 000</div><p>abonnés au minimum pour habiter en ville</p></div>
+    </div>
+    <p class="nb"><a href="#" class="nb-link" data-nb="apercu">notre analyse</a></p>
+
+    <table class="ledger" data-say="registre">
+      <caption class="sc">Registre de correspondance</caption>
+      <thead><tr><th class="sc">Dans les données</th><th class="sc">À Youtopia</th></tr></thead>
+      <tbody>
+        <tr><td>Plateforme créée en 2005</td><td>Fondation de la ville</td></tr>
+        <tr><td>15 catégories</td><td>15 arrondissements</td></tr>
+        <tr><td>Chaîne</td><td>Habitant</td></tr>
+        <tr><td>Abonnés</td><td>Taille de l'entreprise où travaille l'habitant, donc son statut (employé &lt; manager &lt; CEO)</td></tr>
+        <tr><td>Vues</td><td>Salaire</td></tr>
+        <tr><td>Top 1&nbsp;%, souvent des labels et des chaînes télé</td><td>Millionnaires et milliardaires</td></tr>
+        <tr><td>Chaînes du bas qui atteignent le sommet</td><td>Self-made</td></tr>
+        <tr><td>Longue période sans vidéo (dormance)</td><td>Chômage</td></tr>
+        <tr><td>Demi-vie de l'attention</td><td>Efficacité au travail</td></tr>
+        <tr><td>Moins de 10 000 abonnés</td><td>Paysans : ils ne travaillent pas en ville</td></tr>
+      </tbody>
+    </table>
+
+    <div class="robert-says" data-say="classes"><p>Comme dans toute ville, nous avons nos classes sociales. Je range les habitants du plus petit au plus grand, par abonnés (ou par salaire quand je parle de salaires), puis je coupe aux rangs 50, 90, 99 et 99,9&nbsp;%.</p></div>
+
+    <table class="ledger classes">
+      <caption class="sc">Les classes sociales de Youtopia</caption>
+      <thead><tr><th class="sc">Classe</th><th class="sc">Rang (%)</th><th class="sc">Abonnés</th><th class="sc">Habitants</th><th class="sc">Part des abonnés</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:#E1D7C1"></span>Bottom 50&nbsp;%</td><td>0 – 50</td><td>10&nbsp;k – 42&nbsp;k</td><td>68&nbsp;246</td><td>4,3&nbsp;%</td></tr>
+        <tr><td><span class="sw" style="background:#C4B28A"></span>Middle 40&nbsp;%</td><td>50 – 90</td><td>42&nbsp;k – 440&nbsp;k</td><td>54&nbsp;588</td><td>22,7&nbsp;%</td></tr>
+        <tr><td><span class="sw" style="background:#8C733F"></span>Upper 9&nbsp;%</td><td>90 – 99</td><td>440&nbsp;k – 3,5&nbsp;M</td><td>12&nbsp;271</td><td>39,8&nbsp;%</td></tr>
+        <tr><td><span class="sw" style="background:#2B241A"></span>Top 1&nbsp;%</td><td>99 – 99,9</td><td>3,5&nbsp;M – 15,3&nbsp;M</td><td>1&nbsp;230</td><td>23,3&nbsp;%</td></tr>
+        <tr><td><span class="sw" style="background:#B8902F"></span>Top 0,1&nbsp;%</td><td>99,9 – 100</td><td>15,3&nbsp;M – 112&nbsp;M</td><td>135</td><td>9,9&nbsp;%</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Abonnés à la fin des données (2019), 136&nbsp;470 habitants. Les deux dernières lignes forment nos millionnaires et milliardaires ; dans la suite, « top 1&nbsp;% » désigne ces deux lignes réunies (rangs 99 à 100).</p>
+
+  </div>
+</section>
+
+<!-- ================= CHAPITRE I ================= -->
+<section id="ch1">
+  <div class="chapter-head col" data-say="ch1">
+    <div class="num">Chapitre premier</div>
+    <h2>La fondation : <i>une ville qui a l'air diverse</i></h2>
+    <div class="orn">✦</div>
+  </div>
+  <div class="col">
+    <div class="robert-says"><p>Montons sur la colline qui surplombe la ville pour regarder le plan. Chaque arrondissement accueille son métier : les musiciens à Mélodie, les gameurs à Ludie, les vlogueurs à Confidence. Faites défiler, et la hauteur des quartiers va changer selon ce que je vous montre.</p></div>
+  </div>
+
+  <div class="scrolly" id="scrolly1">
+    <div class="stage">
+      <canvas class="map" aria-label="Plan en relief des quinze arrondissements de Youtopia"></canvas>
+      <div class="labels" aria-hidden="true"></div>
+      <div class="legend"><span class="sc">Hauteur des arrondissements</span><b>Nombre d'habitants</b><span class="lsub"></span></div>
+      <aside class="info" aria-live="polite"><button aria-label="Fermer la fiche">×</button><h3></h3><div class="cat"></div><dl></dl></aside>
+      <div class="hint">Cliquez sur un arrondissement pour lire sa fiche · faites glisser pour tourner le plan</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="pop"><div class="card"><span class="sc">I · 1</span><h4>Quinze arrondissements, très inégalement peuplés</h4><p>Mélodie, Spectacle et Ludie logent à eux trois presque la moitié des habitants. Concorde, le plus petit, en compte moins d'un millier.</p><a href="#" class="nb-link" data-nb="habitants">notre analyse</a></div></div>
+      <div class="step" data-step="subs"><div class="card"><span class="sc">I · 2</span><h4>Quels arrondissements intéressent les habitants avec les plus gros statuts&nbsp;?</h4><p>Comptons les abonnés, c'est-à-dire la taille des entreprises dans lesquelles travaillent les habitants, et donc leur statut dans la société. Spectacle passe en tête avec 24&nbsp;% de tous les abonnés, devant Mélodie (21&nbsp;%). Ludie, pourtant très peuplé, retombe à 12&nbsp;%.</p><a href="#" class="nb-link" data-nb="habitants">notre analyse</a></div></div>
+      <div class="step" data-step="y2006"><div class="card"><span class="sc">I · 3</span><h4>Les pionniers de 2006</h4><p>La hauteur montre où se sont installés les habitants arrivés en 2006. Ils se sont répartis un peu partout : Mélodie en a accueilli 21&nbsp;%, Spectacle 15&nbsp;% et Ludie 11&nbsp;%.</p><a href="#" class="nb-link" data-nb="arrivants">notre analyse</a></div></div>
+      <div class="step" data-step="y2018"><div class="card"><span class="sc">I · 4</span><h4>Les nouveaux venus de 2018</h4><p>Douze ans plus tard, ils s'entassent à Confidence (28&nbsp;%), Spectacle (20&nbsp;%) et Ludie (16&nbsp;%). Mélodie n'en attire plus que 10&nbsp;%.</p><a href="#" class="nb-link" data-nb="arrivants">notre analyse</a></div></div>
+      <div class="step" data-step="g1"><div class="card"><span class="sc">I · 5</span><h4>Où vivent les 1&nbsp;% les plus abonnés de la ville&nbsp;?</h4><p>Prenons le 1&nbsp;% le plus abonné de tout Youtopia, soit 1&nbsp;364 habitants, et comptons combien vivent dans chaque arrondissement. <span id="g1Txt"></span></p><a href="#" class="nb-link" data-nb="top1_ville">notre analyse</a></div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="figures">
+      <div><div class="n" id="fEff">–<small>&thinsp;/&thinsp;15</small></div><p>La ville a 15 arrondissements, mais de tailles si différentes qu'elle n'est pas plus variée qu'une ville de <b>10,3</b> arrondissements tous de même taille.</p></div>
+      <div><div class="n" id="fCohort">–</div><p>Même calcul sur les seuls nouveaux arrivants : ceux de 2006–07 se répartissent comme dans 11,5 arrondissements égaux, ceux de 2018 comme dans 8,2. Ils se regroupent.</p></div>
+      <div><div class="n" id="fTop">–</div><p>des habitants vivent dans les trois plus grands arrondissements : Mélodie, Spectacle et Ludie.</p></div>
+    </div>
+
+    <div class="box">
+      <span class="sc">Méthode · les arrondissements « équivalents »</span>
+      <p>On calcule l'indice de Shannon sur la part <i>p<sub>i</sub></i> des habitants qui vivent dans chaque arrondissement, puis le nombre d'arrondissements équivalents N&nbsp;: 15 si tous les quartiers ont la même taille, 1 si un seul accueille tout le monde.</p>
+      <p class="formula">H = − Σ p<sub>i</sub> ln p<sub>i</sub> &nbsp;&nbsp;&nbsp; N = e<sup>H</sup></p>
+      <p>Youtopia reste donc une ville variée, mais chaque nouvelle vague d'arrivants se concentre un peu plus dans les mêmes quartiers. Les vieilles années ne comptent que les chaînes qui ont survécu jusqu'en 2019.</p>
+    </div>
+    <p class="nb"><a href="#" class="nb-link" data-nb="diversite">notre analyse</a></p>
+
+    <figure class="chart">
+      <figcaption><span class="sc">Figure I · a</span><b>Où vivent les habitants, où sont les abonnés</b></figcaption>
+      <div class="plot" id="chPopSubs" data-label="Part des habitants et part des abonnés de chaque arrondissement"></div>
+      <p class="src">Part de chaque arrondissement parmi les habitants et parmi les abonnés. Survolez une barre.</p>
+    </figure>
+    <p class="nb"><a href="#" class="nb-link" data-nb="habitants">notre analyse</a></p>
+
+    <div class="part" data-say="specialistes">
+      <span class="sc">I · 6</span>
+      <h3>Chacun <i>à son métier</i></h3>
+    </div>
+    <p>Lorsqu'un individu publie une vidéo, on a accès au quartier où il a travaillé dessus (sujet de la vidéo). Publier une vidéo sur un autre sujet que d'habitude est donc la même chose qu'aller travailler dans un autre arrondissement. Pourtant, les habitants de Youtopia bougent peu : <b>88&nbsp;%</b> publient surtout dans leur propre arrondissement, et <b>61&nbsp;%</b> sont des spécialistes (plus de 90&nbsp;% de leurs vidéos dans leur métier). Et à quantité de travail égale, ce sont eux qui travaillent dans les plus grandes entreprises.</p>
+
+    <figure class="chart">
+      <figcaption><span class="sc">Figure I · b</span><b>À travail égal, les spécialistes ont plus d'abonnés</b></figcaption>
+      <div class="plot" id="chProfiles" data-label="Abonnés médians des généralistes, mixtes et spécialistes"></div>
+      <p class="src">Abonnés médians des habitants les plus actifs (cinquième groupe par nombre de vidéos). C'est une association, pas une preuve que se spécialiser fait grandir.</p>
+    </figure>
+    <p class="nb"><a href="#" class="nb-link" data-nb="specialistes">notre analyse</a></p>
+  </div>
+
+  <div class="next col">
+    <span class="sc">À suivre · Chapitre II</span>
+    <p>Mais à l'intérieur d'un arrondissement, qui tient les grandes entreprises&nbsp;?</p>
+  </div>
+</section>
+
+<!-- ================= CHAPITRE II ================= -->
+<section id="ch2">
+  <div class="chapter-head col" data-say="ch2">
+    <div class="num">Chapitre deuxième</div>
+    <h2>Zoom sur Mélodie : <i>de près, tout est inégal</i></h2>
+    <div class="orn">✦</div>
+  </div>
+  <div class="col">
+    <div class="robert-says"><p>Descendons dans les rues de Mélodie, notre arrondissement le plus peuplé : 24 285 chanteurs, labels et orchestres. Vu du ciel, c'est un quartier animé. Promenez-vous un peu, et vous verrez que tout le monde n'y vit pas de la même façon.</p></div>
+
+    <div class="figures">
+      <div><div class="n">24 285</div><p>habitants à Mélodie</p></div>
+      <div><div class="n">41 %</div><p>des abonnés du quartier appartiennent au 1&nbsp;% le plus abonné</p></div>
+      <div><div class="n">0,868</div><p>Gini des salaires, contre 0,33 pour les revenus en Suisse</p></div>
+    </div>
+    <p class="nb"><a href="#" class="nb-link" data-nb="melodie">notre analyse</a></p>
+
+  </div>
+
+  <div class="scrolly" id="scrollyMel">
+    <div class="stage">
+      <canvas class="map" aria-label="Le quartier Mélodie en relief : cent immeubles, un par pour cent des habitants"></canvas>
+      <div class="labels tower" aria-hidden="true"></div>
+      <div class="legend"><span class="sc">Hauteur des immeubles</span><b>Habitants</b><span class="lsub"></span></div>
+      <ul class="classkey" aria-label="Les classes de Mélodie"></ul>
+      <aside class="info" aria-live="polite"><button aria-label="Fermer la fiche">×</button><h3></h3><div class="cat"></div><dl></dl></aside>
+      <div class="hint">Cliquez sur un immeuble pour lire sa fiche · faites glisser pour tourner le quartier</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="pop"><div class="card"><span class="sc">II · 1</span><h4>Bienvenue à Mélodie</h4><p>Voici le quartier vu d'en haut. Chaque immeuble représente 1&nbsp;% des habitants : 100 immeubles en tout. Au centre vivent les plus riches, en périphérie les plus modestes. Pour l'instant, tous les immeubles ont la même hauteur, car ils logent chacun autant de monde.</p></div></div>
+      <div class="step" data-step="subs"><div class="card"><span class="sc">II · 2</span><h4>Qui a les abonnés&nbsp;?</h4><p>Maintenant, la hauteur montre la part des abonnés du quartier que détient chaque immeuble. La tour du centre, 1&nbsp;% des habitants, détient 41&nbsp;% des abonnés. Les 50 immeubles du Bottom 50&nbsp;%, la moitié du quartier, n'en ont que 3&nbsp;% à eux tous.</p><a href="#" class="nb-link" data-nb="classes_melodie">notre analyse</a></div></div>
+      <div class="step" data-step="sal"><div class="card"><span class="sc">II · 3</span><h4>Et les salaires&nbsp;?</h4><p>Avec les salaires, c'est-à-dire les vues d'une année (d'octobre 2018 à septembre 2019), c'est encore plus net : la tour des millionnaires et milliardaires touche 46&nbsp;% des salaires, le Bottom 50&nbsp;% seulement 2&nbsp;%. Avec l'Upper 9&nbsp;%, le top 10&nbsp;% touche 81&nbsp;% des salaires du quartier.</p><a href="#" class="nb-link" data-nb="classes_melodie">notre analyse</a></div></div>
+      <div class="step" data-step="top"><div class="card"><span class="sc">II · 4</span><h4>Qui habite la tour&nbsp;?</h4><p>222 millionnaires et milliardaires. Les plus gros salaires de Mélodie sont des labels de musique, surtout indiens : T-Series (35 milliards de vues en un an), Zee Music Company (8,3 milliards) et Wave Music (7,7 milliards).</p><a href="#" class="nb-link" data-nb="apex">notre analyse</a></div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="part" data-say="rang">
+      <span class="sc">II · 5</span>
+      <h3>Quelques multinationales, <i>beaucoup de petites boîtes</i></h3>
+    </div>
+    <p>Si nous rangeons les habitants de Mélodie de la plus grande entreprise à la plus petite, nous pouvons voir que la courbe plonge tout de suite puis s'aplatit. Ainsi, le 1&nbsp;% le plus abonné garde <b>41&nbsp;%</b> des abonnés du quartier. Le graphe nous permet également de voir que tous les arrondissements ont la même forme et sont donc très inégalitaires.</p>
+
+    <figure class="chart">
+      <figcaption><span class="sc">Figure II · a</span><b>Quelques géants, puis une longue plaine</b></figcaption>
+      <div class="plot" id="chRank" data-label="Courbes rang-abondance des abonnés, Mélodie en rouge"></div>
+      <p class="src">Abonnés de chaque habitant (échelle logarithmique) selon son rang dans l'arrondissement. Mélodie en rouge, Escale (le plus égal) en bleu, les autres en gris.</p>
+    </figure>
+    <p class="nb"><a href="#" class="nb-link" data-nb="rang">notre analyse</a></p>
+
+    <div class="part" data-say="gini">
+      <span class="sc">II · 6</span>
+      <h3>L'inégalité salariale : <i>le coefficient de Gini</i></h3>
+    </div>
+    <p>Passons aux salaires, c'est-à-dire aux vues de l'année. Nous mesurons leur inégalité au sein de l'écosystème YouTube avec le coefficient de Gini, comme les économistes. En Suisse, il vaut environ <b>0,33</b>. À Mélodie, il atteint <b>0,868</b>. Et même si les habitants les plus riches se décidaient à partir, ce coefficient resterait à <b>0,78</b>.</p>
+
+    <figure class="chart">
+      <figcaption><span class="sc">Figure II · b</span><b>Mélodie sur l'échelle de l'inégalité</b></figcaption>
+      <div class="plot" id="chGiniScale" data-label="Coefficients de Gini : Suisse, Youtopia, Mélodie et autres arrondissements"></div>
+      <p class="src">Gini des vues annuelles (octobre 2018 – septembre 2019). « Sans les plus riches » : Mélodie sans les 1&nbsp;% les mieux payés du quartier (222 habitants).</p>
+    </figure>
+    <p class="nb"><a href="#" class="nb-link" data-nb="gini">notre analyse</a></p>
+
+    <figure class="chart">
+      <figcaption><span class="sc">Figure II · c</span><b>La courbe de Lorenz de Mélodie</b></figcaption>
+      <div class="plot" id="chLorenz" data-label="Courbe de Lorenz des salaires de Mélodie"></div>
+      <p class="src">Part cumulée des salaires (vues 2018) de Mélodie. Les points marquent les limites des classes ; survolez-les. Plus l'aire colorée est grande, plus le Gini est élevé.</p>
+    </figure>
+    <p>Comment la lire&nbsp;? Si tout le monde gagnait pareil, la courbe suivrait la diagonale. À Mélodie, elle reste collée en bas : la moitié la moins payée du quartier ne touche que <b>2&nbsp;%</b> des salaires, et les 90&nbsp;% les moins payés <b>19&nbsp;%</b>. Tout se joue à l'extrême droite, où le 1&nbsp;% le mieux payé prend à lui seul <b>46&nbsp;%</b> des salaires.</p>
+    <p class="nb"><a href="#" class="nb-link" data-nb="lorenz">notre analyse</a></p>
+
+    <div class="box">
+      <span class="sc">Méthode · Lorenz et Gini</span>
+      <p>On range les habitants du moins payé au mieux payé et on trace la part cumulée des salaires <i>L(p)</i> touchée par la fraction <i>p</i> la moins payée. En égalité parfaite, c'est la diagonale. Le Gini mesure l'écart :</p>
+      <p class="formula">G = 1 − 2 ∫<sub>0</sub><sup>1</sup> L(p) dp</p>
+      <p>G = 0 : tout le monde gagne pareil. G = 1 : un seul habitant gagne tout.</p>
+    </div>
+
+  </div>
+
+  <div class="next col">
+    <span class="sc">À suivre · Chapitre III</span>
+    <p>Mélodie est-elle une exception, ou toute la ville lui ressemble-t-elle&nbsp;?</p>
+  </div>
+</section>
+
+<!-- ================= CHAPITRE III ================= -->
+<section id="ch3">
+  <div class="chapter-head col" data-say="ch3">
+    <div class="num">Chapitre troisième</div>
+    <h2>Dézoom : <i>partout la même histoire&nbsp;?</i></h2>
+    <div class="orn">✦</div>
+  </div>
+  <div class="col">
+    <div class="robert-says"><p>Remontons sur la colline et regardons toute la ville. Si Mélodie était une exception, les autres quartiers devraient être plus égaux. Je vous préviens : ce n'est pas ce que j'ai trouvé.</p></div>
+
+    <div class="part" data-say="classesPays">
+      <span class="sc">III · 1</span>
+      <h3>Youtopia classe par classe : <i>qui possède quoi&nbsp;?</i></h3>
+    </div>
+    <p>Dans toute la ville, en 2018, le top 1&nbsp;%, nos millionnaires et milliardaires, détient <b>33&nbsp;%</b> des abonnés et touche <b>44&nbsp;%</b> des salaires. Le Bottom 50&nbsp;%, la moitié des habitants, n'a que <b>4&nbsp;%</b> des abonnés et <b>2&nbsp;%</b> des salaires. Le Middle 40&nbsp;% tout entier (<b>23&nbsp;%</b> des abonnés, <b>17&nbsp;%</b> des salaires) pèse moins que le seul top 1&nbsp;%.</p>
+
+    <figure class="chart">
+      <figcaption><span class="sc">Figure III · a</span><b>Ce que possède et gagne chaque classe</b></figcaption>
+      <div class="plot" id="chClasses" data-label="Part des abonnés et des salaires par classe sociale, toute la ville, 2018"></div>
+      <p class="src">Toute la ville (120 866 habitants suivis en 2018). Abonnés : habitants classés par abonnés ; salaires : classés par salaire.</p>
+    </figure>
+    <p class="nb"><a href="#" class="nb-link" data-nb="classes_ville">notre analyse</a></p>
+
+    <figure class="chart">
+      <figcaption><span class="sc">Figure III · b</span><b>Et avec le temps&nbsp;? Les abonnés s'égalisent, les salaires se concentrent</b></figcaption>
+      <div class="plot" id="chTime" data-label="Gini des abonnés et des salaires des mêmes 83 612 habitants, 2016 puis 2018"></div>
+      <p class="src">Les mêmes 83&nbsp;612 habitants, présents en 2016, 2017 et 2018. Plus un point est à droite, plus la richesse est concentrée.</p>
+    </figure>
+    <p class="nb"><a href="#" class="nb-link" data-nb="temps">notre analyse</a></p>
+
+  </div>
+
+  <div class="col"><div class="robert-says" data-say="forest"><p>Je ressors mon plan du début. Cette fois, les hauteurs ne comptent plus les habitants : elles mesurent l'inégalité à l'intérieur de chaque arrondissement.</p></div></div>
+
+  <div class="scrolly" id="scrolly3">
+    <div class="stage">
+      <canvas class="map" aria-label="Plan en relief des quinze arrondissements : inégalités par arrondissement"></canvas>
+      <div class="labels" aria-hidden="true"></div>
+      <div class="legend"><span class="sc">Hauteur des arrondissements</span><b>Gini des salaires</b><span class="lsub"></span></div>
+      <aside class="info" aria-live="polite"><button aria-label="Fermer la fiche">×</button><h3></h3><div class="cat"></div><dl></dl></aside>
+      <div class="hint">Cliquez sur un arrondissement pour lire sa fiche · faites glisser pour tourner le plan</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="gini"><div class="card"><span class="sc">III · 2</span><h4>Quinze arrondissements, une seule règle</h4><p>La hauteur montre le Gini des salaires de chaque arrondissement. Tous sont très inégaux : de 0,71 à Mécanique, le plus égal, à 0,90 à Académie. Mélodie (0,87) n'est pas une exception.</p><a href="#" class="nb-link" data-nb="gini_hab">notre analyse</a></div></div>
+      <div class="step" data-step="t10"><div class="card"><span class="sc">III · 3</span><h4>Le top 10&nbsp;% a la majorité presque partout</h4><p>Dans chaque arrondissement, les 10&nbsp;% les plus abonnés détiennent entre 59&nbsp;% (Mécanique) et 79&nbsp;% (Mélodie) des abonnés. C'est plus de la moitié dans 14 quartiers sur 15, même en tenant compte de l'incertitude ; seule Concorde, trop petite, ne permet pas de conclure.</p><a href="#" class="nb-link" data-nb="top10">notre analyse</a></div></div>
+      <div class="step" data-step="apex"><div class="card"><span class="sc">III · 4</span><h4>Les millionnaires et milliardaires, quartier par quartier</h4><p>Mes millionnaires et milliardaires, ce sont les 1&nbsp;% les mieux payés de chaque arrondissement : 1&nbsp;217 habitants en tout, surtout à Mélodie (222), Spectacle (200) et Ludie (181).</p><a href="#" class="nb-link" data-nb="apex">notre analyse</a></div></div>
+      <div class="step" data-step="lost"><div class="card"><span class="sc">III · 5</span><h4>La grève du top 1&nbsp;%</h4><p>Imaginons un matin où tous les millionnaires et milliardaires quittent la ville. 44&nbsp;% de tous les salaires partent avec eux : 55&nbsp;% à Académie, 46&nbsp;% à Mélodie, mais seulement 19&nbsp;% à Mécanique.</p><a href="#" class="nb-link" data-nb="greve">notre analyse</a></div></div>
+      <div class="step" data-step="gini99"><div class="card"><span class="sc">III · 6</span><h4>Sans eux, toujours inégal</h4><p>Et pourtant, sans son top 1&nbsp;%, la ville reste très inégale : le Gini ne baisse que de 0,05 à 0,10 et reste entre 0,66 et 0,81 selon les arrondissements. L'inégalité est partout, pas seulement au sommet.</p><a href="#" class="nb-link" data-nb="greve">notre analyse</a></div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="part" data-say="top1">
+      <span class="sc">III · 7</span>
+      <h3>Qui sont <i>les millionnaires et milliardaires&nbsp;?</i></h3>
+    </div>
+    <p>Au sommet de la ville, presque aucun YouTubeur au sens classique : des chaînes de télévision, des labels de musique et des marques pour enfants.</p>
+
+    <table class="ledger rank">
+      <caption class="sc">Les dix plus gros salaires de Youtopia, 2018</caption>
+      <thead><tr><th class="sc">#</th><th class="sc">Habitant</th><th class="sc">Arrondissement</th><th class="sc" style="text-align:right">Vues de l'année</th><th class="sc t">Profil</th></tr></thead>
+      <tbody id="top10"></tbody>
+    </table>
+
+    <p>Avec une règle simple sur les noms (TV, Records, Official, VEVO…), les millionnaires et milliardaires sont des médias <b>presque deux fois plus souvent</b> que les autres habitants (7,1&nbsp;% contre 3,9&nbsp;%), et c'est une borne basse.</p>
+    <p class="nb"><a href="#" class="nb-link" data-nb="apex">notre analyse</a></p>
+
+    <div class="part">
+      <span class="sc">III · 8</span>
+      <h3>Faut-il être <i>ancien</i> pour en faire partie&nbsp;?</h3>
+    </div>
+    <p>Pas vraiment : l'âge médian du top 1&nbsp;% est de <b>5,6 ans</b>, contre 5,3 pour les autres. À Gazette et à Escale, ce sont de vieilles institutions ; à Confidence et à Académie, des nouveaux venus, peut-être nos premiers <i>self-made</i>.</p>
+
+    <figure class="chart">
+      <figcaption><span class="sc">Figure III · d</span><b>Vieilles institutions ou nouveaux venus&nbsp;?</b></figcaption>
+      <div class="plot" id="chAge" data-label="Âge médian du top 1 % et des autres habitants par arrondissement"></div>
+      <p class="src">Âge médian (années) au 1<sup>er</sup> octobre 2018. Mann-Whitney sur toute la ville : p = 0,014, r = 0,04 (différence significative mais minuscule).</p>
+    </figure>
+    <p class="nb"><a href="#" class="nb-link" data-nb="age">notre analyse</a></p>
+
+    <div class="robert-says" data-say="bilan"><p>Voilà ma photo de Youtopia : une ville diverse vue d'en haut, très inégale dans chaque rue, et partout la même histoire. Le sommet appartient surtout à des entreprises, pas à des créateurs seuls. Mais une photo ne dit pas si l'on peut grimper…</p></div>
+  </div>
+
+  <div class="next col">
+    <span class="sc">À suivre · Chapitre IV</span>
+    <p>Le Bottom 50&nbsp;% d'aujourd'hui peut-il rejoindre le top de demain&nbsp;? Prenons l'ascenseur social.</p>
+  </div>
+</section>
+
+<section class="col sources" id="sources">
+  <span class="sc">Sources</span>
+  <p>Tous les chiffres de cette histoire viennent du notebook de résultats de l'équipe Dataholics, <i>results.ipynb</i> : Acte 1 « How diverse is the ecosystem? » (section 2) et Acte 3 « How much do the apex predators eat? » (section 4). Le tableau des classes, les classes de 2018, les arrivants par année, la courbe de Lorenz de Mélodie et le top 1&nbsp;% de la ville sont recalculés dans la section 7 « Data story » du même notebook.</p>
+  <p>Les habitants sont les 136&nbsp;470 chaînes du fichier des chaînes (prologue et chapitre I). Les salaires sont les vues d'octobre 2018 à septembre 2019, et les classes de 2018 portent sur les 120&nbsp;866 chaînes suivies cette année-là (chapitres II et III).</p>
+  <p>Données : M. Horta Ribeiro et R. West, <i>YouNiverse: Large-Scale Channel and Video Metadata from English-Speaking YouTube</i>, ICWSM 2021, doi:10.5281/zenodo.4650046. Le Gini de la Suisse (≈&nbsp;0,33) est l'ordre de grandeur cité dans notre notebook.</p>
+</section>
+
+<footer>Youtopia · équipe Dataholics · EPFL, CS-401</footer>
+
+<!-- ================= ROBERT EST ================= -->
+<div id="robert" role="button" tabindex="0" aria-label="Robert Est, préfet de Youtopia : afficher ou masquer son message"></div>
+<div id="bubble" aria-live="polite"><span class="who">Robert Est, préfet</span><span id="say"></span></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="js/story.js"></script>
+<script type="module" src="js/analyse.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
