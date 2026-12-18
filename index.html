@@ -51,7 +51,8 @@
 </ol>
 <p>Click a chapter to go straight there. Throughout the tour, the bar at the top of the screen shows which chapter and part we're in; its "Contents" button lists every part.</p>
 </nav>
-<div class="robert-says" data-say="analyse"><p>One tip before we start. Under my numbers and charts you'll often see this button: <a class="nb-link" data-nb="ada" href="#">our analysis</a>. Click it! It opens the Dataholics notebook that computed that number, with the code and the results. No need to take my word for it, you can check everything.</p></div>
+<div class="robert-says" data-say="analyse"><p>One tip before we start. Under my numbers and charts you'll often see this button: <a class="nb-link" data-nb="ada" href="#">our analysis</a>. Click it! It opens the Dataholics notebook that computed that number, with the code and the results. You'll also see bars like this one: <button type="button" class="fold-demo" aria-expanded="false" aria-controls="foldDemo">Method</button>. Click them if you want to know exactly how I measured something; if not, just keep walking, the story goes on without them. No need to take my word for it, you can check everything.</p></div>
+<div class="box fold-body demo" id="foldDemo" hidden><p>This is where I explain how I measured a number: the exact definition, the formula and the choices we made. Click the bar again to close it.</p></div>
 <div class="figures four">
 <div><div class="n">136,470</div><p>residents counted, i.e. English-speaking channels</p></div>
 <div><div class="n">15</div><p>districts, one per YouTube category</p></div>
@@ -130,13 +131,15 @@
 <div><div class="n" id="fCohort">–</div><p>Same calculation for newcomers only: those from 2007 spread out as if there were 11.7 equal districts, those from 2017 as if there were 9.5, those from 2018 as if there were 8.2. They're bunching together.</p></div>
 <div><div class="n" id="fTop">–</div><p>of residents live in the four biggest districts: Mélodie, Spectacle, Ludie and Confidence.</p></div>
 </div>
-<div class="box">
-<span class="sc">Method · "equivalent" districts</span>
+<details class="fold">
+<summary>Method: "equivalent" districts</summary>
+<div class="box fold-body">
 <p>We compute the Shannon index on the share <i>p<sub>i</sub></i> of residents living in each district, then the number of equivalent districts N: 15 if all districts are the same size, 1 if a single one holds everybody.</p>
 <p class="formula">H = − Σ p<sub>i</sub> ln p<sub>i</sub>     N = e<sup>H</sup></p>
 <p>Going from 15 to 10.3 doesn't remove any district or any resident: the number only drops because the districts aren't the same size. Think of it this way: guessing the district of a resident picked at random is about as hard as guessing the roll of a fair 10-sided die. For subscribers, the number of equivalent districts falls to 9.2: wealth is a little more concentrated than population.</p>
-<p>So Youtopia is still a varied city, but each new wave of arrivals bunches up a bit more in the same districts. A word of caution on the years: older years only count channels that survived until 2019, and a channel created in 2018 had very little time to reach 10,000 subscribers. So the 2018 newcomers are mostly the ones who grew very fast.</p>
 </div>
+</details>
+<p>So Youtopia is still a varied city, but each new wave of arrivals bunches up a bit more in the same districts (the 2018 newcomers are mostly the ones who grew very fast).</p>
 <p class="nb"><a class="nb-link" data-nb="diversite" href="#">our analysis</a></p>
 <figure class="chart">
 <figcaption><span class="sc">Figure I · a</span><b>Where residents live, where subscribers are</b></figcaption>
@@ -202,8 +205,9 @@
 <h3>24,285 residents, <i>but the equivalent of 3,137</i></h3>
 </div>
 <p>In Chapter I, I counted "equivalent" districts. Let's do the same calculation inside Mélodie, using its residents' subscribers. Mélodie has <b>24,285</b> residents, but their subscribers are spread as if there were only <b>3,137</b> of them, all with the same number of subscribers. That's <b>13%</b> of the real number. The 24,285 residents really do exist, and I haven't removed any of them. But most have so few subscribers next to the giants that they barely count in the total.</p>
-<div class="box">
-<span class="sc">How should you read this number?</span>
+<details class="fold">
+<summary>How should you read this number?</summary>
+<div class="box fold-body">
 <p>Picture a district of 4 residents sharing 100 subscribers:</p>
 <table class="ledger mini">
 <thead><tr><th class="sc">Situation</th><th class="sc">Split of subscribers</th><th class="sc">Equivalent residents</th></tr></thead>
@@ -215,6 +219,7 @@
 </table>
 <p>In the last case there are still 4 residents. But since one of them has almost all the subscribers, it's almost as if there were only one. It isn't a group of residents who own everything: it's a measure of inequality.</p>
 </div>
+</details>
 <p class="nb"><a class="nb-link" data-nb="equivalents" href="#">our analysis</a></p>
 <div class="part">
 <span class="sc">II · 6</span>
@@ -232,14 +237,16 @@
 <div class="plot" data-label="Lorenz curve of salaries in Mélodie" id="chLorenz"></div>
 <p class="src">Cumulative share of salaries (2018 views) in Mélodie. The dots mark the class boundaries; hover over them. The bigger the shaded area, the higher the Gini.</p>
 </figure>
-<p>How do you read it? If everyone earned the same, the curve would follow the diagonal. In Mélodie it hugs the bottom: the lowest-paid half of the district gets only <b>2%</b> of salaries, and the lowest-paid 90% get <b>19%</b>. Everything happens at the far right, where the best-paid 1% takes <b>46%</b> of salaries on its own.</p>
 <p class="nb"><a class="nb-link" data-nb="lorenz" href="#">our analysis</a></p>
-<div class="box">
-<span class="sc">Method · Lorenz and Gini</span>
+<details class="fold">
+<summary>Method: Lorenz and Gini</summary>
+<div class="box fold-body">
 <p>We rank residents from lowest to highest paid and plot the cumulative share of salaries <i>L(p)</i> earned by the lowest-paid fraction <i>p</i>. With perfect equality, that's the diagonal. The Gini measures the gap:</p>
 <p class="formula">G = 1 − 2 ∫<sub>0</sub><sup>1</sup> L(p) dp</p>
 <p>G = 0: everyone earns the same. G = 1: a single resident earns everything.</p>
+<p>How do you read it? If everyone earned the same, the curve would follow the diagonal. In Mélodie it hugs the bottom: the lowest-paid half of the district gets only <b>2%</b> of salaries, and the lowest-paid 90% get <b>19%</b>. Everything happens at the far right, where the best-paid 1% takes <b>46%</b> of salaries on its own.</p>
 </div>
+</details>
 </div>
 <div class="next col">
 <span class="sc">Coming up · Chapter III</span>
@@ -290,7 +297,7 @@
 <span class="sc">III · 8</span>
 <h3>How far from <i>equality?</i></h3>
 </div>
-<p>Let's take the measure from Chapter II, "equivalent" residents, in each district. Divided by the real number of residents, it's 100% if everyone has the same number of subscribers, and close to 0% if a few residents have almost everything. Mélodie is the most concentrated (<b>13%</b>). Even the most equal districts are far from equality: Escale and Mécanique reach <b>33%</b>. So inequality isn't specific to Mélodie; it shows up in all 15 districts.</p>
+<p>Back to Chapter II's "equivalent" residents, now as a share of each district's real population. Mélodie is the most concentrated (<b>13%</b>). Even the most equal districts are far from equality: Escale and Mécanique reach <b>33%</b>. So inequality isn't specific to Mélodie; it shows up in all 15 districts.</p>
 <figure class="chart">
 <figcaption><span class="sc">Figure III · c</span><b>No district comes close to equality</b></figcaption>
 <div class="plot" data-label="Equivalent residents as a share of the real number of residents, by district" id="chEq"></div>
@@ -308,7 +315,7 @@
 <thead><tr><th class="sc">#</th><th class="sc">Resident</th><th class="sc">District</th><th class="sc" style="text-align:right">Views in the year</th><th class="sc t">Profile</th></tr></thead>
 <tbody id="top10"></tbody>
 </table>
-<p>Using a simple rule on channel names (TV, Records, Official, VEVO...), millionaires and billionaires are media outlets <b>almost twice as often</b> as other residents (7.0% against 3.9%), and that's a lower bound.</p>
+<p>Using a simple rule on channel names (TV, Records, Official, VEVO...), millionaires and billionaires are media outlets <b>almost twice as often</b> as other residents (7.1% against 3.9%), and that's a lower bound.</p>
 <p class="nb"><a class="nb-link" data-nb="apex" href="#">our analysis</a></p>
 <div class="part">
 <span class="sc">III · 10</span>
@@ -365,15 +372,18 @@
 <span class="sc">IV · 2</span>
 <h3>The classes: <i>every September, we redo the ranking</i></h3>
 </div>
-<p>This chapter uses the <b>five citywide classes</b>: Bottom 50%, Middle 40%, Upper 9%, Next 0.9% and Top 0.1%. The last two together make up our millionaires and billionaires. In each snapshot, views and subscribers are ranked <b>separately</b>, among <b>all residents observed</b>. Shared citywide boundaries make the classes comparable from one district to another. Recomputing them every year measures a resident's <b>position</b> relative to the others, not their growth. Ties get their average rank.</p>
+<p>This chapter uses the <b>five citywide classes</b>: Bottom 50%, Middle 40%, Upper 9%, Next 0.9% and Top 0.1%. The last two together make up our millionaires and billionaires. Recomputing them every year measures a resident's <b>position</b> relative to the others, not their growth.</p>
 <p>To leave the Bottom 50% by views in September 2019, you needed about <b>8.8 million</b> cumulative views. To enter the Top 0.1%, about <b>5.8 billion</b>.</p>
 <p class="nb"><a class="nb-link" data-nb="c4_classes" href="#">our analysis</a></p>
-<div class="box">
-<span class="sc">Method · the transition matrix</span>
+<details class="fold">
+<summary>Method: the classes and the transition matrix</summary>
+<div class="box fold-body">
+<p><b>Ranking.</b> In each snapshot, views and subscribers are ranked <b>separately</b>, among <b>all residents observed</b>. Shared citywide boundaries make the classes comparable from one district to another. Ties get their average rank.</p>
 <p>For each starting class <i>i</i>, we compute the share of residents who end up in class <i>j</i> a year later:</p>
 <p class="formula">P<sub>ij</sub> = n<sub>ij</sub> / Σ<sub>j</sub> n<sub>ij</sub></p>
 <p>n<sub>ij</sub> counts the residents observed in class <i>j</i> a year later. We pool the three yearly transitions. Each resident-year counts once: these are <b>descriptive</b> probabilities for the observed sample, not estimates for every creator on YouTube.</p>
 </div>
+</details>
 <div class="part">
 <span class="sc">IV · 3</span>
 <h3>The whole city: <i>who changes class in a year?</i></h3>
@@ -385,8 +395,9 @@
 <p class="src">284,116 one-year transitions (September 2016 to September 2019), using the five citywide classes. Hover over a bar.</p>
 </figure>
 <p class="nb"><a class="nb-link" data-nb="c4_matrices" href="#">our analysis</a></p>
-<div class="box">
-<span class="sc">How to read these results</span>
+<details class="fold">
+<summary>How to read these results</summary>
+<div class="box fold-body">
 <ul>
 <li>In a transition matrix, the <b>diagonal</b> shows residents who stay in the same class; the cells to its right show those who move up.</li>
 <li>The classes <b>aren't the same size</b>, so the shares that stay, rise or fall partly depend on how many residents start in each class. The top is especially small: only 2,566 transitions start in the Next 0.9% and 285 in the Top 0.1% (views).</li>
@@ -395,6 +406,7 @@
 <li>Class boundaries are recomputed every year: <b>a resident can grow and still drop</b> relative to the others.</li>
 </ul>
 </div>
+</details>
 </div>
 <div class="col"><div class="robert-says" data-say="route"><p>To show you these moves, I redrew the city as <b>five districts</b>, like rings around the Centre. Imagine your address depends on the views you've earned compared with everyone else. Half the residents live in the Outskirts, the top 1% in the Centre. Every September, I check who has moved.</p></div></div>
 <div class="scrolly ascenseur" id="scrolly4">
@@ -421,7 +433,7 @@
 <div class="meter down"><span>Dropped to the Heights</span><b>24.1%</b><i style="--w:24.1%"></i></div>
 <div class="meter sage"><span>Dropped to the Gardens</span><b>2.7%</b><i style="--w:2.7%"></i></div>
 </div>
-<p class="tnote">A resident can gain views and still drop, if the others grow faster.</p><a class="nb-link" data-nb="c4_route" href="#">our analysis</a></div></div>
+<p class="tnote"></p><a class="nb-link" data-nb="c4_route" href="#">our analysis</a></div></div>
 <div class="step"><div class="card"><span class="sc">IV · 9</span><h4>Is the climb the same in every district?</h4><p>Back to the Outskirts. The share of residents who move up at least one ring in a year varies by district.</p>
 <div class="meters">
 <div class="meter up"><span>Gazette</span><b>19.4%</b><i style="--w:19.4%"></i></div>
@@ -442,8 +454,7 @@
 <span class="sc">IV · 10</span>
 <h3>By district: <i>is mobility the same everywhere?</i></h3>
 </div>
-<p>The district matrices keep the <b>same class boundaries</b> as the whole city: redoing the ranking inside each district would answer a different question. We only show districts with <b>at least 30 transitions starting in each class</b>, for both measures, so that every row rests on enough residents. Only <b>3 districts out of 15</b> pass this bar: Spectacle, Ludie and Mélodie. The small differences between them should be read with care.</p>
-<p>Ranked by views, residents change class least often in <b>Ludie</b> (15.5% in a year) and most often in <b>Spectacle</b> (18.2%).</p>
+<p>Comparing full class tables needs at least 30 transitions starting in every class: only Spectacle, Ludie and Mélodie qualify, and by views residents change class least often in <b>Ludie</b> (15.5% in a year) and most often in <b>Spectacle</b> (18.2%).</p>
 <p class="nb"><a class="nb-link" data-nb="c4_arrondissements" href="#">our analysis</a></p>
 <p>The Outskirts, though, are populated enough to compare 11 districts with the map's numbers.</p>
 <figure class="chart">
@@ -458,10 +469,12 @@
 </div>
 <p>We now follow groups of residents observed every September, from their starting year up to 2019. We rank them by cumulative views, among all residents observed that September. The groups overlap.</p>
 <p>The biggest change happens <b>between 2016 and 2017</b>. In the 2016 cohort, the number of residents in the city's top 1% falls from <b>565 to just 3</b> in one year. The top classes are more stable in the later cohorts. At the other end, <b>6,473</b> of the <b>28,566</b> residents who started in the bottom half in 2016 end up above the median in 2019. What explains this rise?</p>
-<div class="box">
-<span class="sc">Read with care</span>
+<details class="fold">
+<summary>Read with care</summary>
+<div class="box fold-body">
 <p>The September 2016 snapshot has far fewer residents than the later ones (58,205, against 107,046 in 2017), and its class boundaries are much lower: the Top 0.1% by views starts at around 100 million views in 2016, and around 3.75 billion in 2017.</p>
 </div>
+</details>
 <p class="nb"><a class="nb-link" data-nb="c4_cohortes" href="#">our analysis</a></p>
 <div class="part" data-say="inondation">
 <span class="sc">IV · 12</span>
@@ -527,15 +540,15 @@
 <h3>Posting and growing: <i>do those who post more grow more?</i></h3>
 </div>
 <p>We start simple, with a single measure on each side: <b>volume</b> (how much a resident posts) and <b>growth</b> (how many subscribers they gain).</p>
-<div class="box">
-<span class="sc">Method · growth and volume</span>
+<details class="fold">
+<summary>Method: growth and volume</summary>
+<div class="box fold-body">
 <p><b>Growth.</b> For a resident and a year, we compare their subscribers at the end (S<sub>end</sub>) and at the start (S<sub>start</sub>):</p>
 <p class="formula">growth = (S<sub>end</sub> − S<sub>start</sub>) / S<sub>start</sub> × 100 in log: ln(S<sub>end</sub> / S<sub>start</sub>)</p>
 <p>Example: a resident goes from 62,325 to 87,245 subscribers. Their growth is <b>+40%</b>, or about <b>0.34</b> in log. We use growth in % for the charts because it's easier to read, and log growth for the models because extreme growth counts for less there.</p>
 <p><b>Volume.</b> This is the number V of videos posted during the year: V / 51 videos a week for the charts, ln(1 + V) for the models. We add 1 inside the log because some residents posted no visible video and ln(0) doesn't exist. We count the videos <b>in the data</b>: those deleted before collection aren't there. If the first known video dates from the start of the year or later, the volume isn't reliable, so we leave it blank instead of putting 0.</p>
 </div>
-<p><b>How much do people post in each district?</b> "Posting a lot" doesn't mean the same thing everywhere. The median resident in <b>Gazette</b> posts about <b>3.5 videos a week</b>, the one in <b>Mélodie</b> about <b>0.3</b>. That's another reason to compare residents within their own district.</p>
-<p class="nb"><a class="nb-link" data-nb="c5_volume" href="#">our analysis</a></p>
+</details>
 <p><b>In the same year, do those who post more grow more?</b> All three years tell the same story. In 2017-18, median growth goes from <b>+16%</b> with no visible video to <b>+72%</b> above 7 videos a week.</p>
 <p><b>But we don't know which way it runs.</b> A resident can grow because they post, or post more because they're growing. To get further, we measure volume first and growth <b>the following year</b>. The link holds, but it's <b>weaker</b>: for 2017-18 volume, the next year's growth goes from <b>+10%</b> to <b>+39%</b>. The gap is about 29 points, against 56 in the same year.</p>
 <figure class="chart">
@@ -545,14 +558,16 @@
 </figure>
 <p class="nb"><a class="nb-link" data-nb="c5_croissance" href="#">our analysis</a></p>
 <p><b>Does this hold for every class?</b> Yes. In 2017-18, the gap between residents with no visible video and those who post the most is about <b>27 to 32 points</b> in each of the four classes shown.</p>
-<div class="box">
-<span class="sc">Read with care</span>
+<details class="fold">
+<summary>Read with care</summary>
+<div class="box fold-body">
 <ul>
 <li><b>Compare the slopes, not the heights.</b> A resident with few subscribers finds it easier to grow in percentage terms.</li>
 <li><b>Next 0.9%</b> is based on few residents (35 to 150 per point), so its interval is wide.</li>
 <li>The <b>Top 0.1%</b> isn't shown: it has fewer than 20 residents per point.</li>
 </ul>
 </div>
+</details>
 <p class="nb"><a class="nb-link" data-nb="c5_classes_croissance" href="#">our analysis</a></p>
 <p><b>Does it hold in every district?</b> The districts that post a lot could also be the ones that grow the most. So we check that the link exists <b>inside each one</b>. Overall, growth rises with volume in all 15 districts, at least up to 1 to 3 videos a week. Beyond that, some curves flatten or dip, like Farce's, but with few residents. So the link doesn't just come from differences between districts.</p>
 <p class="nb"><a class="nb-link" data-nb="c5_arrondissements" href="#">our analysis</a></p>
@@ -569,12 +584,14 @@
 <tr><td>Class change</td><td>Is the resident moving up or down in society?</td></tr>
 </tbody>
 </table>
-<div class="box">
-<span class="sc">Method · the success score</span>
+<details class="fold">
+<summary>Method: the success score</summary>
+<div class="box fold-body">
 <p>Each measure becomes a <b>percentile</b> P: the resident's position among those in the <b>same district</b> and the <b>same year</b>. A score of 80 means "better than about 80% of comparable residents". The score is the average of the three:</p>
 <p class="formula">Success = ( P<sub>growth</sub> + P<sub>views per subscriber</sub> + P<sub>class change</sub> ) / 3</p>
 <p>The three measures have the same weight: we have no objective reason to favour one, and choosing weights after seeing the results would skew the conclusion.</p>
 </div>
+</details>
 <p><b>Do the three measures say the same thing?</b> We use <b>Spearman</b> correlation, which compares rankings: 1 if two measures rank residents the same way, 0 if there's no link at all. <b>Growth and views per subscriber are closely linked</b> (0.77): a resident who gets watched a lot often gains subscribers. <b>Class change adds something different</b> (0.24 and 0.32), but it's coarse: most residents stay in their class.</p>
 <p class="nb"><a class="nb-link" data-nb="c5_mesures" href="#">our analysis</a></p>
 <p><b>Who does best?</b> In 2017-18, the average score goes from <b>53</b> for the Bottom 50% to <b>37</b> for the Top 0.1%. <b>So residents in the top classes have a lower score on average.</b></p>
@@ -585,7 +602,7 @@
 </figure>
 <p class="nb"><a class="nb-link" data-nb="c5_qui" href="#">our analysis</a></p>
 <p>That doesn't mean they're failing: it's harder to double your audience when it's already huge, and a resident in the Top 0.1% can't move up a class any more, while a resident in the Bottom 50% can't move down. From here on, we therefore compare <b>the slope</b> of the curves between classes, not their height.</p>
-<p><b>Does volume go with success?</b> <b>Volume is linked to the success score</b>: 0.31, 0.32 and 0.38 depending on the year. That's a <b>moderate</b> link: posting more goes with more success, but plenty of other things matter. The link comes mostly from <b>views per subscriber</b> and <b>growth</b>. With class change it's almost zero (0.08).</p>
+<p><b>Does volume go with success?</b> Moderately (0.31 to 0.38 depending on the year), as the work score below confirms.</p>
 <p class="nb"><a class="nb-link" data-nb="c5_lien" href="#">our analysis</a></p>
 <p>Careful: <b>correlation isn't causation.</b> And with more than 40,000 residents a year, even a tiny link would be "statistically significant". So we look at <b>its strength</b>, not its p-value.</p>
 <div class="part">
@@ -601,14 +618,16 @@
 <tr><td>Continuity</td><td>Do they avoid long breaks?</td><td>The number of days on break during the year</td></tr>
 </tbody>
 </table>
-<div class="box">
-<span class="sc">Method · the work score</span>
+<details class="fold">
+<summary>Method: the work score</summary>
+<div class="box fold-body">
 <p>A <b>break</b> is a silence longer than two weeks <b>and</b> more than five times the resident's usual gap. So a resident who posts once a month isn't "on a break" between two videos.</p>
 <p>As with success, each measure becomes a percentile among residents in the <b>same district</b> and the <b>same year</b>. The three parts have the same weight, and their average is ranked one last time:</p>
 <p class="formula">Work = P( ( P<sub>volume</sub> + P<sub>regularity</sub> + P<sub>continuity</sub> ) / 3 )</p>
 <p>A score of 80 means "works more than about 80% of comparable residents".</p>
 <p><b>Who has no score?</b> Residents who posted on fewer than 6 days in the year: you can't talk about a pace with so few dates. They make up 19%. That leaves 35,425, 55,405 and 77,385 residents with both scores, depending on the year.</p>
 </div>
+</details>
 <p class="nb"><a class="nb-link" data-nb="c5_score_travail" href="#">our analysis</a></p>
 <div class="part">
 <span class="sc">V · 7</span>
@@ -640,13 +659,15 @@
 <p class="src">Median subscribers in the group of residents who post the most videos (the last of the 5 groups). Hover over a bar.</p>
 </figure>
 <p class="nb"><a class="nb-link" data-nb="a1_specialistes" href="#">our analysis</a></p>
-<div class="box">
-<span class="sc">Careful</span>
+<details class="fold">
+<summary>Careful</summary>
+<div class="box fold-body">
 <ul>
 <li>The chart shows <b>subscribers</b>, not views.</li>
 <li>It's a <b>link, not a cause</b>: a resident may specialise because they've already found their audience.</li>
 </ul>
 </div>
+</details>
 <div class="robert-says"><p>The chapter's answer: <b>yes, working more goes with more success, and about equally for every class. But it isn't enough</b>: many very active residents do no better than average.</p></div>
 </div>
 <div class="next col">
@@ -674,11 +695,14 @@
 <span class="sc">VI · 1</span>
 <h3>Changing pace: <i>speeding up or slowing down</i></h3>
 </div>
-<p>Take <b>2 July 2018</b>. We count the videos posted from 15 January to 8 April, then from 9 April to 1 July. Subscribers in the week of 2 April tell us whether the resident already had 10,000 subscribers before the second block. We then look at their log growth, ln(1 + S<sub>end</sub>) − ln(1 + S<sub>start</sub>), between subscribers on 25 June and on 10 December: the 24 weeks that follow. A resident must have all 49 weeks of subscriber data, including the week just before the first block.</p>
-<p>We run the same calculation at six dates, from July 2016 to January 2019. That gives 470,183 observations of 121,298 residents. The first date has very few complete histories, and the 10,000-subscriber threshold is checked separately at each date.</p>
-<div class="box">
-<span class="sc">Method · how much did the pace change?</span>
-<p>We divide recent videos plus one by earlier videos plus one. That way, a comeback after zero videos stays comparable. The thresholds are exploratory.</p>
+<p>For each resident, we count the videos posted in two blocks of 12 weeks, then follow their subscribers over the 24 weeks that follow.</p>
+<p>We run the same calculation at six dates, from July 2016 to January 2019. That gives 470,183 observations of 121,298 residents.</p>
+<details class="fold">
+<summary>Method: the dates and the change of pace</summary>
+<div class="box fold-body">
+<p><b>The dates.</b> Take <b>2 July 2018</b>. We count the videos posted from 15 January to 8 April, then from 9 April to 1 July. Subscribers in the week of 2 April tell us whether the resident already had 10,000 subscribers before the second block. We then look at their log growth, ln(1 + S<sub>end</sub>) − ln(1 + S<sub>start</sub>), between subscribers on 25 June and on 10 December: the 24 weeks that follow. A resident must have all 49 weeks of subscriber data, including the week just before the first block.</p>
+<p>The first date has very few complete histories, and the 10,000-subscriber threshold is checked separately at each date.</p>
+<p><b>The change of pace.</b> We divide recent videos plus one by earlier videos plus one. That way, a comeback after zero videos stays comparable. The thresholds are exploratory.</p>
 <ul>
 <li><b>Speeding up</b>: ratio ≥ 2 and at least 3 more videos.</li>
 <li><b>Steady</b>: ratio between 0.8 and 1.25, with at least one video in total.</li>
@@ -686,9 +710,10 @@
 </ul>
 <p>A zero means no video was observed: private or deleted videos may be missing.</p>
 </div>
+</details>
 <p class="nb"><a class="nb-link" data-nb="c6_calendrier" href="#">our analysis</a></p>
-<p>Each group is compared with steady residents. We control for district, starting size, age, past growth and the number of earlier videos. Among established residents (at least 10,000 subscribers), the model pooling all dates gives <b>+0.0401</b> for speeding up and <b>−0.0470</b> for slowing down. The direction is the same with all residents (+0.0538 and −0.0498): those who speed up grow more, those who slow down grow less.</p>
-<p>But the groups didn't post the same number of videos recently. So the next question is: does the past still matter when that number is identical?</p>
+<p>Speeding up goes with more growth, slowing down with less, but these groups don't post the same number of videos.</p>
+<p>So the next question is: does the past still matter when that number is identical?</p>
 <p class="nb"><a class="nb-link" data-nb="c6_rythme" href="#">our analysis</a></p>
 <div class="part" data-say="onze">
 <span class="sc">VI · 2</span>
@@ -709,7 +734,7 @@
 </figure>
 <p class="nb"><a class="nb-link" data-nb="c6_meme_volume" href="#">our analysis</a></p>
 <p>Growth is stronger after speeding up (<b>+0.0245</b>) and weaker after slowing down (<b>−0.0281</b>). These are gaps in log growth: +0.0245 means a subscriber growth factor about <b>2.5% higher</b> over 24 weeks, not a fixed number of extra subscribers. A negative gap can still mean the resident gained subscribers, just more slowly than the ones they're compared with.</p>
-<p>The numbers of earlier videos differ by construction. So the comparison can't say whether changing pace <i>caused</i> the gap: a resident may already be responding to rising demand.</p>
+<p>As in Chapter V, a link, not a cause: a resident may already be responding to rising demand.</p>
 <p><b>Is it robust?</b> With at least 5, 15 or 30 observations on each side, the results barely move: from +0.0234 to +0.0258 for speeding up, from −0.0274 to −0.0285 for slowing down. Dropping one date at a time, both signs hold; speeding up is strongest (+0.0322) when January 2019 is dropped.</p>
 <p class="nb"><a class="nb-link" data-nb="c6_robustesse" href="#">our analysis</a></p>
 <div class="part" data-say="demenager">
@@ -717,11 +742,13 @@
 <h3>Changing district: <i>daring to move</i></h3>
 </div>
 <p>A resident can post just as often as before while switching from Confidence to Spectacle. Do those who make this kind of switch grow differently from those who stay in their starting district? We follow the same established residents, with the same 24-week growth. A switch between two video games, both in Ludie, is invisible here.</p>
-<div class="box">
-<span class="sc">Method · which changes count?</span>
+<details class="fold">
+<summary>Method: which changes count?</summary>
+<div class="box fold-body">
 <p>In <b>each</b> of the two 12-week blocks, there must be at least five videos with a known district, and a single main district covering at least 60% of all observed videos (videos with no district still count in the total). We count a change if the two main districts are different.</p>
 <p>Cinémathèque's two labels (<i>Film &amp; Animation</i> and <i>Film and Animation</i>) count as a single district. This measure picks up a change in the mix of videos: we can't pin it to a specific week, or know whether the resident really meant to change.</p>
 </div>
+</details>
 </div>
 <div class="scrolly route-scene" id="scrolly6">
 <div class="stage">
@@ -736,7 +763,7 @@
 <div class="step" data-step="route-0"><div class="card"><span class="sc">VI · 4</span><h4>Who moves, and where to?</h4><p>In <b>4,260</b> of the 154,181 cases where it can be measured (2.76%), the main district changed. These changes come from 3,977 different residents. The most common: from <b>Confidence</b> to <b>Spectacle</b> (286 times). Scroll to follow the three most frequent routes. The moving dots illustrate each route.</p><a class="nb-link" data-nb="c6_demenagements" href="#">our analysis</a></div></div>
 <div class="step" data-step="route-1"><div class="card"><h4>From Confidence to Atelier</h4><p><b>157 observations</b> go from <i>People &amp; Blogs</i> to <i>Howto &amp; Style</i>.</p></div></div>
 <div class="step" data-step="route-2"><div class="card"><h4>From Spectacle to Ludie</h4><p><b>144 observations</b> go from <i>Entertainment</i> to <i>Gaming</i>.</p></div></div>
-<div class="step" data-step="route-overview"><div class="card"><span class="sc">VI · 5</span><h4>Do the ones who move grow more?</h4><p>This number only says how often the change happened. For growth, let's first look at the raw figures: on average, those who switch have a growth of <b>0.2664</b> (in log), against <b>0.2301</b> for those who stay.</p><a class="nb-link" data-nb="c6_demenagements" href="#">our analysis</a></div></div>
+<div class="step" data-step="route-overview"><div class="card"><span class="sc">VI · 5</span><h4>Do the ones who move grow more?</h4><p>This number only says how often the change happened, not whether it pays off.</p><a class="nb-link" data-nb="c6_demenagements" href="#">our analysis</a></div></div>
 </div>
 </div>
 <div class="col">
@@ -747,10 +774,10 @@
 </table>
 <div class="part" data-say="memeDepart">
 <span class="sc">VI · 6</span>
-<h3>From the same starting point, <i>does the gap hold?</i></h3>
+<h3>From the same starting point, <i>is there a gap?</i></h3>
 </div>
-<p>Does the raw gap (0.2664 against 0.2301) hold when we compare similar residents? We form groups with the same date, the same starting main district and exactly the same number of recent videos. Each group needs at least five residents who switch and five who stay. We also control for starting size, age, past growth and the number of earlier videos.</p>
-<p>The main comparison keeps <b>1,430 of the 4,260 changes</b>: 30,529 observations of 21,916 residents, over four dates. The raw and adjusted figures don't cover the same residents, so the change in the gap may come from picking comparable residents as much as from the adjustment. We also vary the minimum number of videos and the main-district threshold, one at a time.</p>
+<p>To compare similar residents, we form groups with the same date, the same starting main district and exactly the same number of recent videos. Each group needs at least five residents who switch and five who stay. We also control for starting size, age, past growth and the number of earlier videos.</p>
+<p>The main comparison keeps <b>1,430 of the 4,260 changes</b>: 30,529 observations of 21,916 residents, over four dates. We also vary the minimum number of videos and the main-district threshold, one at a time.</p>
 <figure class="chart">
 <figcaption><span class="sc">Figure VI · c</span><b>Changing main district: no conclusion</b></figcaption>
 <div class="plot" data-label="Growth gap after a change of main district, four rules" id="chSwitch"></div>
@@ -758,10 +785,12 @@
 </figure>
 <p class="nb"><a class="nb-link" data-nb="c6_changement" href="#">our analysis</a></p>
 <p>The adjusted gap is <b>+0.0096</b> in log growth over 24 weeks. Its 95% confidence interval runs from <b>−0.0033 to +0.0225</b>. All four intervals include zero: the data are compatible with a small disadvantage as well as a gain. We can't say how any particular move would turn out.</p>
-<div class="box">
-<span class="sc">Read with care</span>
+<details class="fold">
+<summary>Read with care</summary>
+<div class="box fold-body">
 <p>These results describe past links, not causes. Residents may change pace in response to demand that is already shaping their future growth. The data also depend on which residents and videos were still visible when they were collected. For district changes, the broad labels miss changes within a district, and the adjusted result only applies where enough comparable residents, both switchers and stayers, were observed.</p>
 </div>
+</details>
 <div class="robert-says"><p>Daring pays off a little. With the same number of videos, those who speed up grow a bit faster and those who slow down a bit slower.</p></div>
 </div>
 <div class="next col">

@@ -90,3 +90,11 @@ document.addEventListener('click', e => {
   const l = e.target.closest('.nb-link'); if (!l) return;
   e.preventDefault(); lastFocus = l; open(l.dataset.nb);
 });
+
+// exemple de barre repliable dans le conseil de Robert (prologue) : s'ouvre et se referme comme les vraies barres
+document.addEventListener('click', e => {
+  const b = e.target.closest('.fold-demo'); if (!b) return;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(open));
+  document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+});
