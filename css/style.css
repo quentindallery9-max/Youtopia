@@ -73,7 +73,11 @@ em.k{font-style:normal;border-bottom:1px solid var(--gilt)}
 .figures .n{font-size:clamp(34px,4.6vw,50px);line-height:1;font-variant-numeric:tabular-nums}
 .figures .n small{font-size:.5em;color:var(--ink-2)}
 .figures p{margin:8px 0 0;font-size:15px;color:var(--ink-2);line-height:1.4}
+.figures.four{grid-template-columns:repeat(4,1fr)}
+.figures.four .n{font-size:clamp(28px,3vw,40px);white-space:nowrap}.figures.four .n.sm{font-size:clamp(22px,2.3vw,30px);padding-top:.25em}
+@media (max-width:900px){.figures.four{grid-template-columns:repeat(2,1fr)}.figures.four>div:nth-child(2n){border-right:0}.figures.four>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
 @media (max-width:620px){.figures{grid-template-columns:1fr}.figures>div{border-right:0;border-bottom:1px solid var(--rule)}}
+.box ul{margin:4px 0 10px;padding-left:20px}.box li{margin:0 0 6px;font-size:17px;line-height:1.5}
 
 /* boxes */
 .box{border:1px solid var(--ink);padding:20px 24px 8px;margin:26px 0;background:var(--paper-2);position:relative}
@@ -168,6 +172,7 @@ figure.slot.filled{border:0;background:none;padding:0;min-height:0}
 /* tableau des classes / palmarès */
 .ledger.classes td:last-child{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
 .ledger.classes td:first-child{width:auto}
+.ledger.mini{font-size:16px;margin:10px 0 16px}.ledger.mini td:first-child{width:auto}.ledger.mini td:last-child{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.ledger.mini th:last-child{text-align:right}
 .ledger.classes .sw{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;border:1px solid var(--rule)}
 .ledger.classes{margin-bottom:8px}
 .ledger.classes td,.ledger.classes th{white-space:nowrap}
@@ -212,11 +217,15 @@ figure.slot.filled{border:0;background:none;padding:0;min-height:0}
 .sources p{font-size:15px;color:var(--ink-2);line-height:1.5;margin:0 0 .8em}
 
 /* ---------- liens « notre analyse » (en bas à droite de chaque partie) ---------- */
-p.nb{text-align:right;margin:-14px 0 26px;font-size:14px}
-.nb-link{font-variant:small-caps;letter-spacing:.08em;text-transform:lowercase;color:#8E2F2F;text-decoration:none;border-bottom:1px solid rgba(142,47,47,.35);white-space:nowrap}
-.nb-link::before{content:"{ } ";font-family:Consolas,Menlo,monospace;font-variant:normal;letter-spacing:0;font-size:12px}
-.nb-link:hover,.nb-link:focus{border-bottom-color:#8E2F2F;outline:none}
-.card .nb-link{display:block;width:max-content;margin:6px 0 4px auto;font-size:14px}
+/* boutons « notre analyse » : assez gros pour ne pas être ratés (demande de Quentin, v13) */
+p.nb{text-align:right;margin:-6px 0 30px}
+.nb-link{display:inline-block;font-size:18px;font-variant:small-caps;letter-spacing:.08em;text-transform:lowercase;color:#8E2F2F;text-decoration:none;
+  border:1.5px solid #8E2F2F;border-radius:3px;background:rgba(142,47,47,.07);padding:4px 14px 6px;line-height:1.2;white-space:nowrap;
+  box-shadow:2px 2px 0 rgba(142,47,47,.25);transition:background .2s,color .2s}
+.nb-link::before{content:"{ } ";font-family:Consolas,Menlo,monospace;font-variant:normal;letter-spacing:0;font-size:15px;font-weight:700}
+.nb-link:hover,.nb-link:focus-visible{background:#8E2F2F;color:#F3EEE4;outline:none}
+.card .nb-link{display:block;width:max-content;margin:10px 0 4px auto;font-size:17px}
+.robert-says .nb-link{font-size:16px;padding:1px 10px 3px;margin:0 2px;vertical-align:1px}
 
 /* fenêtre du notebook, façon VS Code (thème clair) */
 html.nbopen{overflow:hidden}
@@ -241,12 +250,23 @@ html.nbopen{overflow:hidden}
 .nbout img{display:block;max-width:100%;height:auto;margin:6px 0}
 .nbnote{margin:4px 0 6px;font-size:12.5px;color:#616161;font-style:italic}
 .nbtext{margin:6px 0;font-family:Consolas,Menlo,"Courier New",monospace;font-size:12.5px;white-space:pre-wrap;color:#1F1F1F}
-.nbtable{overflow:auto;margin:6px 0;max-height:420px}
+.nbtable{overflow-x:auto;margin:6px 0}
 .nbtable table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
 .nbtable th,.nbtable td{padding:4px 10px;text-align:right;border-bottom:1px solid #EDEDED;white-space:nowrap}
-.nbtable thead th{border-bottom:1px solid #BDBDBD;font-weight:600;position:sticky;top:0;background:#FFFFFF}
+.nbtable thead th{border-bottom:1px solid #BDBDBD;font-weight:600;background:#FFFFFF}
 .nbtable tbody tr:nth-child(even){background:#F7F7F7}
 .nbtable tbody th{font-weight:600;text-align:left}
+.nbtable tbody tr.hl,.nbtable tbody tr.hl:nth-child(even){background:#FFF1C2}
+.nbtable tbody tr.hl th,.nbtable tbody tr.hl td{font-weight:700}
+.nbtext mark{background:#FFF1C2;color:inherit;font-weight:700}
+.nbhl{margin:0 0 6px;font-size:12.5px;color:#616161}
+.nbhl b{background:#FFF1C2;padding:0 3px;color:#1F1F1F}
+.nblegend{margin:0 0 10px;font-size:12.5px;color:#616161}
+.nblegend summary{cursor:pointer}
+.nblegend dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px;margin:6px 0 0}
+.nblegend dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #E0E0E0;padding:2px 0}
+.nblegend dt{font-weight:600;color:#1F1F1F}
+.nblegend dd{margin:0;font-family:Consolas,Menlo,"Courier New",monospace;color:#1F1F1F}
 @media (max-width:620px){.nbmodal{padding:0}.nbwin{max-height:100vh;height:100vh}.nbhead h3{font-size:19px}}
 
 /* palmarès des 10 plus gros salaires : version compacte */
@@ -255,3 +275,98 @@ html.nbopen{overflow:hidden}
 .ledger.rank th{padding:3px 8px 3px 0}
 .ledger.rank td{padding:3px 8px 3px 0;line-height:1.3}
 .ledger.rank td.t{font-size:13px}
+
+/* chapitre VI : nombre de changements sur chaque flèche */
+.labels span.arc{border-color:#8E2F2F;padding:0 6px;transform:translate(-50%,-50%)}.labels span.arc em{font-size:15px}
+/* chapitre IV : en préparation */
+.todo{font-style:italic;text-align:center;color:var(--ink-2)}
+/* chapitres V et VI : tableaux à trois colonnes ; sur téléphone, une ligne = un bloc */
+.ledger.stack td:first-child{width:30%}.ledger.stack td:nth-child(2){font-variant-numeric:tabular-nums}
+@media (max-width:620px){.ledger.stack thead{display:none}.ledger.stack tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0}.ledger.stack td{display:block;border:0;padding:2px 0;width:auto}.ledger.stack td:first-child{color:var(--ink);font-weight:700;width:auto}}
+
+/* ---------- chapitre IV : « la route vers le Centre » (js/ascenseur.js, canvas 2D, sans WebGL) ---------- */
+.stage canvas.rings{position:absolute;right:2vw;top:50%;transform:translateY(-46%);width:min(62vw,calc((100vh - 90px) * 900 / 740));aspect-ratio:900/740;height:auto;display:block}
+.meters{margin:4px 0 10px}
+.meter{position:relative;display:flex;justify-content:space-between;gap:10px;font-size:15.5px;padding:3px 0 9px}
+.meter b{font-weight:700;font-variant-numeric:tabular-nums}
+.meter i{position:absolute;left:0;right:0;bottom:2px;height:5px;background:var(--paper-2)}
+.meter i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--ink-2)}
+.meter.up i::after{background:#8E2F2F}.meter.down i::after{background:var(--zinc)}.meter.gilt i::after{background:var(--gilt)}.meter.sage i::after{background:var(--sage)}
+.tiles{display:grid;grid-template-columns:repeat(36,1fr);gap:1.5px;margin:6px 0 8px}
+.tiles span{aspect-ratio:1;background:var(--gilt)}.tiles span.near{background:#8E2F2F}
+.tkey{font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+.tkey span{display:inline-block;width:10px;height:10px;background:var(--gilt);margin-left:6px}.tkey span.near{background:#8E2F2F;margin-left:0}
+.tnote{font-size:14.5px!important;font-style:italic;color:var(--ink-2)}
+@media (max-width:760px){
+  .stage canvas.rings{right:auto;left:50%;top:auto;bottom:auto;transform:translateX(-50%);top:92px;width:min(100vw,calc((100vh - 140px) * 900 / 740))}
+  .ascenseur .step{padding-bottom:2vh}
+  .ascenseur .card{padding:12px 16px 4px}
+  .ascenseur .card p{font-size:15px;margin:0 0 8px}.ascenseur .card h4{font-size:21px;margin-bottom:6px}
+  .ascenseur .meter{font-size:14px;padding:2px 0 8px}
+  .ascenseur .tiles{grid-template-columns:repeat(48,1fr);gap:1px}
+  .ascenseur .tnote,.ascenseur .tkey{font-size:13px!important}
+  .ascenseur .card .nb-link{margin-top:4px}
+  .ascenseur .legend .sc{display:none}.ascenseur .legend b{font-size:19px}
+}
+
+/* ---------- sommaire du prologue ---------- */
+.toc{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:26px 0 28px;padding:12px 0 6px}
+.toc>.sc{display:block;margin-bottom:6px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.toc li a{display:block;text-decoration:none;padding:8px 0 9px;border-bottom:1px dotted var(--rule)}
+.toc li a:hover b,.toc li a:focus b{color:#8E2F2F;text-decoration:underline;text-underline-offset:3px}
+.toc li .sc{display:block;font-size:13px}
+.toc li b{font-weight:400;font-size:21px;line-height:1.2}
+.toc li i{display:block;font-size:16px;color:var(--ink-2)}
+.toc p{font-size:15.5px;font-style:italic;color:var(--ink-2);margin:10px 0 4px}
+@media (max-width:620px){.toc ol{grid-template-columns:1fr}}
+
+/* ---------- barre de repérage fixe (js/nav.js) ---------- */
+:root{--navh:46px}
+@media (max-width:760px){:root{--navh:68px}}
+section[id],.part,.chapter-head{scroll-margin-top:calc(var(--navh) + 14px)}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:45;height:var(--navh);display:flex;align-items:center;gap:14px;padding:0 clamp(10px,2vw,24px);background:var(--paper);border-bottom:1px solid var(--ink);transform:translateY(-105%);transition:transform .3s;font-size:15px}
+.navbar.on,.navbar.open{transform:none}
+.navtoc{display:flex;align-items:center;gap:8px;flex:none;font:inherit;font-variant:small-caps;letter-spacing:.1em;text-transform:lowercase;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--ink);padding:3px 10px 5px;cursor:pointer}
+.navtoc:hover,.navbar.open .navtoc{background:var(--ink);color:var(--paper)}
+.burger{position:relative;width:14px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+.navchaps{display:flex;list-style:none;margin:0;padding:0;gap:2px;flex:none}
+.navchaps a{display:block;padding:2px 9px 4px;text-decoration:none;color:var(--ink-2);border:1px solid transparent;font-variant:small-caps;letter-spacing:.06em}
+.navchaps a:hover{border-color:var(--rule);color:var(--ink)}
+.navchaps a.on{background:var(--ink);color:var(--paper)}
+.navpart{flex:1;min-width:0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;font-style:italic;color:var(--ink)}
+.navpart .pn{font-style:normal;font-variant:small-caps;letter-spacing:.1em;color:#8E2F2F;margin-right:9px}
+.navprog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.navprog i{display:block;height:100%;background:#8E2F2F;transform-origin:left;transform:scaleX(0)}
+.navpanel{position:fixed;top:var(--navh);left:clamp(10px,2vw,24px);z-index:46;width:min(540px,calc(100vw - 20px));max-height:calc(100vh - var(--navh) - 16px);overflow:auto;background:var(--paper);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--paper-2),4px 4px 0 1px var(--ink);padding:6px 18px 10px}
+.navpanel[hidden]{display:none}
+.navpanel ol{list-style:none;margin:0;padding:0}
+.navpanel .pc{border-bottom:1px solid var(--rule);padding:8px 0}
+.navpanel .pc:last-child{border-bottom:0}
+.navpanel .pch{display:block;text-decoration:none;font-size:19px;line-height:1.25}
+.navpanel .pch .sc{display:block;font-size:13px}
+.navpanel .pc.on>.pch{color:#8E2F2F}
+.navpanel .pc ol{margin:4px 0 2px}
+.navpanel .pc ol a{display:flex;gap:10px;text-decoration:none;font-size:15px;line-height:1.3;color:var(--ink-2);padding:3px 0}
+.navpanel .pc ol a:hover{color:var(--ink);text-decoration:underline}
+.navpanel .pc ol a .pn{flex:0 0 62px;font-variant:small-caps;letter-spacing:.06em}
+.navpanel a.on{color:#8E2F2F!important;font-weight:700}
+/* sous la barre : les titres posés en haut des plans descendent d'autant */
+.stage .legend,.stage .hint{top:calc(22px + var(--navh))}
+@media (max-width:760px){
+  .navbar{height:var(--navh);flex-wrap:wrap;align-content:center;padding:4px 10px;gap:3px 8px}
+  .navtoc{font-size:14px;padding:2px 8px 4px}
+  .navchaps a{padding:1px 6px 3px;font-size:14.5px}
+  .navpart{flex-basis:100%;text-align:left;font-size:14px}
+  .stage canvas.rings{top:calc(var(--navh) + 64px);width:min(100vw,calc((100vh - var(--navh) - 150px) * 900 / 740))}
+}
+
+/* ---------- fenêtres « notre analyse » : chaque graphique tient en entier dans la fenêtre ---------- */
+.nbout img{width:auto;max-width:100%;max-height:calc(100vh - 230px)}
+.nbout img.small{cursor:zoom-in}
+.nbout img.big{max-height:none;cursor:zoom-out}
+@media (max-width:620px){.nbout img{max-height:calc(100vh - 170px)}}
+
+/* téléphone : le tableau des dix plus gros salaires dépassait d'un pixel (défilement horizontal) */
+@media (max-width:620px){.ledger.rank{font-size:13px}.ledger.rank th,.ledger.rank td{padding-right:5px}}
+body{overflow-x:clip}

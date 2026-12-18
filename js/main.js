@@ -12,6 +12,8 @@ for (const [name, init] of [
   ['plan du chapitre I', () => initCantons($('scrolly1'))],
   ['quartier Mélodie', () => initMelodie($('scrollyMel'))],
   ['plan du chapitre III', () => initCantons($('scrolly3'))],
+  ['plan du chapitre V', () => initCantons($('scrolly5'))],
+  ['plan du chapitre VI', () => initCantons($('scrolly6'))],
   ['Robert Est', initRobert],
 ]) {
   try { init(); } catch (e) { console.error('Scène ' + name + ' non chargée :', e); }

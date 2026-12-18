@@ -14,10 +14,10 @@ import { CLASSES_MELODIE, byName, fr } from './data.js';
    Les parts par classe viennent de la cellule d'export (30.11), voir data.js (middle40 = somme de deux
    tranches arrondies, affichée sans décimale). */
 const CL = [
-  {key:'bottom50', name:'Bottom 50 %', range:'0–50 %',   n:50, color:0xE6DCC6, rings:[[20.5, 25], [24.5, 25]]},
-  {key:'middle40', name:'Middle 40 %', range:'50–90 %',  n:40, color:0xC4AA74, rings:[[15.5, 25], [10.5, 15]], dec:0},
-  {key:'upper9',   name:'Upper 9 %',   range:'90–99 %',  n:9,  color:0x7E6533, rings:[[5.8, 9]]},
-  {key:'top1',     name:'Top 1 %',     range:'99–100 %', n:1,  color:0x2B241A, rings:[[0, 1]]},
+  {key:'bottom50', name:'Bottom 50%', range:'0–50%',   n:50, color:0xE6DCC6, rings:[[20.5, 25], [24.5, 25]]},
+  {key:'middle40', name:'Middle 40%', range:'50–90%',  n:40, color:0xC4AA74, rings:[[15.5, 25], [10.5, 15]]},
+  {key:'upper9',   name:'Upper 9%',   range:'90–99%',  n:9,  color:0x7E6533, rings:[[5.8, 9]]},
+  {key:'top1',     name:'Top 1%',     range:'99–100%', n:1,  color:0x2B241A, rings:[[0, 1]]},
 ];
 // part d'une classe ; la tour = top 1 % entier (rangs 99-100), même si l'export sépare top1 (99-99,9) et top01 (99,9-100)
 const part = (parts, key) => key === 'top1' ? parts.top1 + (parts.top01 ?? 0) : parts[key];
@@ -114,16 +114,16 @@ export function initMelodie(root){
   // --- légende des classes (HTML) ---
   const keyBox = root.querySelector('.classkey');
   keyBox.innerHTML = CL.slice().reverse().map(c => `<li data-k="${c.key}"><i style="background:#${c.color.toString(16).padStart(6, '0')}"></i>` +
-    `<span class="nm">${c.name} <small>· ${c.n} imm.</small></span><b></b></li>`).join('');
+    `<span class="nm">${c.name} <small>· ${c.n} bldgs</small></span><b></b></li>`).join('');
 
-  const pc = v => fr(v, 0) + ' %';
+  const pc = v => fr(v, 0) + '%';
   const STEPS = {
-    pop:   {title:'Habitants', sub:'1 immeuble = 1 % des habitants de Mélodie : tous logent autant de monde', v: c => c.n, f: c => c.n + ' % des habitants'},
-    subs:  {title:'Part des abonnés du quartier', sub:'habitants classés par abonnés · hauteur = part des abonnés détenue', v: c => part(CLASSES_MELODIE.fortune, c.key), f: c => pc(part(CLASSES_MELODIE.fortune, c.key)) + ' des abonnés'},
-    sal:   {title:'Part des salaires du quartier', sub:'habitants classés par salaire (vues d’oct. 2018 à sept. 2019) · hauteur = part des salaires', v: c => part(CLASSES_MELODIE.revenu, c.key), f: c => pc(part(CLASSES_MELODIE.revenu, c.key)) + ' des salaires'},
-    top:   {title:'La tour des millionnaires et milliardaires', sub:'les 1 % les mieux payés de Mélodie', v: c => part(CLASSES_MELODIE.revenu, c.key), f: c => pc(part(CLASSES_MELODIE.revenu, c.key)) + ' des salaires'},
-    greve: {title:'Si le top 1 % partait', sub:'la tour se vide : ses salaires quittent le quartier', v: c => c.key === 'top1' ? 0 : part(CLASSES_MELODIE.revenu, c.key),
-            f: c => c.key === 'top1' ? pc(byName['Mélodie'].lost) + ' des salaires partent' : pc(part(CLASSES_MELODIE.revenu, c.key)) + ' des salaires'},
+    pop:   {title:'Residents', sub:'1 building = 1% of Mélodie\'s residents: they all house the same number of people', v: c => c.n, f: c => c.n + '% of residents'},
+    subs:  {title:'Share of the district\'s subscribers', sub:'residents ranked by subscribers · height = share of subscribers held', v: c => part(CLASSES_MELODIE.fortune, c.key), f: c => pc(part(CLASSES_MELODIE.fortune, c.key)) + ' of subscribers'},
+    sal:   {title:'Share of the district\'s salaries', sub:'residents ranked by salary (views from Oct. 2018 to Sept. 2019) · height = share of salaries', v: c => part(CLASSES_MELODIE.revenu, c.key), f: c => pc(part(CLASSES_MELODIE.revenu, c.key)) + ' of salaries'},
+    top:   {title:'The millionaires\' and billionaires\' tower', sub:'Mélodie\'s best-paid 1%', v: c => part(CLASSES_MELODIE.revenu, c.key), f: c => pc(part(CLASSES_MELODIE.revenu, c.key)) + ' of salaries'},
+    greve: {title:'If the top 1% left', sub:'the tower empties: its salaries leave the district', v: c => c.key === 'top1' ? 0 : part(CLASSES_MELODIE.revenu, c.key),
+            f: c => c.key === 'top1' ? pc(byName['Mélodie'].lost) + ' of salaries leave' : pc(part(CLASSES_MELODIE.revenu, c.key)) + ' of salaries'},
   };
   let step = 'pop';
   function setStep(name){
@@ -133,10 +133,10 @@ export function initMelodie(root){
     root.querySelector('.legend .lsub').textContent = s.sub;
     keyBox.querySelectorAll('li').forEach(li => { const c = CL.find(x => x.key === li.dataset.k); li.querySelector('b').textContent = s.f(c); });
     const v = s.v(TOP);
-    towerLabel.innerHTML = name === 'pop' ? '<b>Top 1 %</b><em>1 % des habitants</em>'
-      : name === 'greve' ? `<b>Tour vide</b><em>−${pc(byName['Mélodie'].lost)} des salaires</em>`
-      : name === 'top' ? '<b>222 millionnaires et milliardaires</b><em>T-Series, Zee Music, Wave Music…</em>'
-      : `<b>Top 1 %</b><em>${pc(v)} ${name === 'subs' ? 'des abonnés' : 'des salaires'}</em>`;
+    towerLabel.innerHTML = name === 'pop' ? '<b>Top 1%</b><em>1% of residents</em>'
+      : name === 'greve' ? `<b>Empty tower</b><em>−${pc(byName['Mélodie'].lost)} of salaries</em>`
+      : name === 'top' ? '<b>222 millionaires and billionaires</b><em>T-Series, Zee Music, Wave Music…</em>'
+      : `<b>Top 1%</b><em>${pc(v)} ${name === 'subs' ? 'of subscribers' : 'of salaries'}</em>`;
     ghost.material.opacity = name === 'greve' ? .75 : 0;
   }
   const stepEls = [...root.querySelectorAll('.step')];
@@ -166,11 +166,11 @@ export function initMelodie(root){
     if (!c) { info.classList.remove('on'); return; }
     const F = part(CLASSES_MELODIE.fortune, c.key), V = part(CLASSES_MELODIE.revenu, c.key);
     info.querySelector('h3').textContent = c.name;
-    info.querySelector('.cat').textContent = `Rang ${c.range} des habitants de Mélodie`;
+    info.querySelector('.cat').textContent = `Ranks ${c.range} of Mélodie's residents`;
     info.querySelector('dl').innerHTML =
-      `<dt>Immeubles (1 % des habitants chacun)</dt><dd>${c.n}</dd>` +
-      `<dt>Part des abonnés (classés par abonnés)</dt><dd>${fr(F, c.dec ?? 1)} %</dd>` +
-      `<dt>Part des salaires (classés par salaire)</dt><dd>${fr(V, c.dec ?? 1)} %</dd>`;
+      `<dt>Buildings (1% of residents each)</dt><dd>${c.n}</dd>` +
+      `<dt>Share of subscribers (ranked by subscribers)</dt><dd>${fr(F, c.dec ?? 1)}%</dd>` +
+      `<dt>Share of salaries (ranked by salary)</dt><dd>${fr(V, c.dec ?? 1)}%</dd>`;
     info.classList.add('on');
   }
 

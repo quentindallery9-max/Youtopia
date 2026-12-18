@@ -1,6 +1,13 @@
 // Liens « notre analyse » : un clic ouvre une fenêtre qui montre les cellules du notebook (code + sorties),
-// présentées comme dans l'éditeur de notebook de VS Code. Les données viennent de js/analyses.js.
+// présentées comme dans l'éditeur de notebook de VS Code. Les données viennent de js/analyses.js
+// (cellules de notebooks/Histoire/Acte_1, Acte_3, Chapter_4, Chapitre_5 et Chapitre_6, et quelques cellules lancées à part pour le site).
 import { ANALYSES } from './analyses.js';
+import { CANTONS } from './data.js';
+
+// Dans le notebook, les arrondissements portent le nom de leur catégorie YouTube
+const nbName = c => c === 'Film & Animation' ? 'Film and Animation' : c;
+const LEGEND = `<details class="nblegend"><summary>District names in the notebook</summary><dl>` +
+  CANTONS.map(c => `<div><dt>${c.name}</dt><dd>${nbName(c.cat)}</dd></div>`).join('') + `</dl></details>`;
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -10,8 +17,8 @@ function build(){
   dlg = document.createElement('div');
   dlg.className = 'nbmodal'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'nbTitle');
   dlg.innerHTML = `<div class="nbwin">
-      <div class="nbbar"><span class="nbtab"><i class="nbicon"></i>results.ipynb</span><button class="nbclose" aria-label="Fermer">×</button></div>
-      <div class="nbhead"><span class="sc">Notre analyse</span><h3 id="nbTitle"></h3></div>
+      <div class="nbbar"><span class="nbtab"><i class="nbicon"></i><span class="nbfile"></span></span><button class="nbclose" aria-label="Close">×</button></div>
+      <div class="nbhead"><span class="sc">Our analysis</span><h3 id="nbTitle"></h3></div>
       <div class="nbbody"></div>
     </div>`;
   document.body.appendChild(dlg);
@@ -24,20 +31,44 @@ function open(key){
   const a = ANALYSES.keys[key]; if (!a) return;
   if (!dlg) build();
   dlg.querySelector('h3').textContent = a.title;
+  // onglet : le ou les notebooks d'où viennent les cellules (notebooks/Histoire/Acte_1.ipynb, Acte_3.ipynb)
+  const files = [...new Set(a.cells.map(id => ANALYSES.cells[id].nb).filter(f => f.endsWith('.ipynb')))];
+  dlg.querySelector('.nbfile').textContent = files.length ? files.join(' · ') : 'cell for the site';
   let section = '';
-  dlg.querySelector('.nbbody').innerHTML = a.cells.map(id => {
+  const body = dlg.querySelector('.nbbody');
+  body.innerHTML = LEGEND + (a.hl ? `<p class="nbhl">Mélodie = <b>${a.hl}</b> in the notebook: its row is highlighted.</p>` : '') + a.cells.map(id => {
     const c = ANALYSES.cells[id];
     const head = c.section !== section ? `<div class="nbsec">${esc(c.section)}</div>` : '';
     section = c.section;
-    const outs = c.outputs.map(o => o.img ? `<img src="${o.img}" alt="Graphique de la section ${esc(c.section)}" loading="lazy">`
-      : o.html ? `<div class="nbtable">${o.html}</div>` : `<pre class="nbtext">${esc(o.text)}</pre>`).join('');
-    return `${head}<div class="nbcell"><details><summary>Code de la cellule</summary><pre class="nbcode">${esc(c.code)}</pre></details>` +
+    const text = t => a.hl ? esc(t).split('\n').map(l => new RegExp(`\\b${a.hl}\\b`).test(l) ? `<mark>${l}</mark>` : l).join('\n') : esc(t);
+    const outs = c.outputs.map(o => o.img ? `<img src="${o.img}" alt="Chart from section ${esc(c.section)}" loading="lazy">`
+      : o.html ? `<div class="nbtable">${o.html}</div>` : `<pre class="nbtext">${text(o.text)}</pre>`).join('');
+    return `${head}<div class="nbcell"><details><summary>Cell code</summary><pre class="nbcode">${esc(c.code)}</pre></details>` +
       (c.note ? `<p class="nbnote">${esc(c.note)}</p>` : '') + `<div class="nbout">${outs}</div></div>`;
   }).join('');
+  // surligne les lignes de tableau qui concernent Mélodie (cellule égale à « Music »)
+  if (a.hl) body.querySelectorAll('.nbtable tr').forEach(tr => {
+    if ([...tr.children].some(td => td.textContent.trim() === a.hl)) tr.classList.add('hl');
+  });
+  // pas de ligne « Music » dans cette fenêtre : on retire la remarque
+  if (a.hl && !body.querySelector('tr.hl, .nbtext mark')) body.querySelector('.nbhl')?.remove();
   dlg.querySelector('.nbbody').scrollTop = 0;
   dlg.classList.add('on'); document.documentElement.classList.add('nbopen');
   dlg.querySelector('.nbclose').focus();
 }
+
+// un graphique tient en entier dans la fenêtre (CSS : max-height) ; un clic l'affiche en grand, un autre le réduit
+document.addEventListener('click', e => {
+  const img = e.target.closest('.nbout img'); if (!img || !img.matches('.small, .big')) return;
+  img.classList.toggle('big'); img.classList.toggle('small');
+});
+// une image est « réduite » si sa hauteur est limitée par la fenêtre (elle serait plus grande avec toute la largeur)
+function markSmall(img){
+  const full = Math.min(img.naturalHeight, img.naturalHeight * img.parentElement.clientWidth / img.naturalWidth);
+  const small = !img.classList.contains('big') && full > img.clientHeight + 4;
+  img.classList.toggle('small', small); img.title = small ? 'Click to enlarge' : '';
+}
+document.addEventListener('load', e => { if (e.target.matches?.('.nbout img')) markSmall(e.target); }, true);
 
 document.addEventListener('click', e => {
   const l = e.target.closest('.nb-link'); if (!l) return;

@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { REDUCED, PAPER, makeRenderer, visibleWatcher, std } from './helpers.js';
-import { CANTONS, totalPop, fr } from './data.js';
+import { CANTONS, CH6, totalPop, fr } from './data.js';
 /* ========================== CANTON MAP ==========================
-   Le même plan sert deux fois : chapitre I (#scrolly1) et chapitre III (#scrolly3).
+   Le même plan sert plusieurs fois : chapitre I (#scrolly1), chapitre III (#scrolly3), chapitre V (#scrolly5)
+   et chapitre VI (#scrolly6, avec les flèches des changements d'arrondissement).
    root = la div .scrolly qui contient le plan (.stage) et les cartes (.step). */
 export function initCantons(root){
   if (!root) return;
@@ -127,22 +128,52 @@ export function initCantons(root){
   });
 
 
+  // --- chapitre VI : flèches des changements d'arrondissement principal (Chapitre_6.ipynb, cellule 27) ---
+  // une flèche par changement fréquent, de l'ancien arrondissement vers le nouveau ; épaisseur = nombre de changements.
+  // Elles n'apparaissent qu'aux étapes marquées arcs:true (plan du chapitre VI).
+  const arcs = new THREE.Group(); arcs.visible = false; scene.add(arcs);
+  const arcMat = new THREE.MeshStandardMaterial({color:0x8E2F2F, roughness:.5, transparent:true, opacity:0});
+  const arcLabels = [];
+  const itemOf = cat => items.find(i => i.data.cat === cat || i.data.cat.replace('&', 'and') === cat);
+  const nMax = Math.max(...CH6.moves.map(m => m[2]));
+  CH6.moves.forEach(([from, to, n]) => {
+    const A = itemOf(from), B = itemOf(to); if (!A || !B) return;
+    const dir = B.center.clone().sub(A.center); const dist = dir.length(); dir.normalize();
+    const side = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(2.6);          // décalage : A→B et B→A ne se chevauchent pas
+    const p0 = A.center.clone().addScaledVector(dir, 3.2).add(side).setY(2);
+    const p2 = B.center.clone().addScaledVector(dir, -3.2).add(side).setY(2);
+    const p1 = p0.clone().add(p2).multiplyScalar(.5).add(side.clone().multiplyScalar(1.5)).setY(9 + dist * .45);
+    const curve = new THREE.QuadraticBezierCurve3(p0, p1, p2), r = .35 + .75 * n / nMax;
+    arcs.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, r, 10), arcMat));
+    const tan = curve.getTangent(1), cone = new THREE.Mesh(new THREE.ConeGeometry(r * 2.6, 3, 14), arcMat);
+    cone.position.copy(p2).addScaledVector(tan, -1.2); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan); arcs.add(cone);
+    const lab = document.createElement('span'); lab.className = 'arc'; lab.innerHTML = `<em>${n}</em>`; lab.style.opacity = 0; labelsBox.appendChild(lab);
+    arcLabels.push({lab, at: curve.getPoint(.5)});
+  });
+  let arcsOn = false;
+
   // --- steps ---
-  const fmt = n => n.toLocaleString('fr-CH').replace(/[ ,’']/g, ' ');
-  const pc = v => fr(v, 0) + ' %';
+  const fmt = n => n.toLocaleString('en-US');
+  const pc = v => fr(v, 0) + '%';
   const STEPS = {
     // chapitre I
-    pop:   {key:'pop',  title:'Nombre d’habitants', sub:'plus c’est haut, plus il y a de chaînes', fmt: v => fmt(v)},
-    subs:  {key:'subs', title:'Part des abonnés de la ville', sub:'plus c’est haut, plus les habitants ont un gros statut', fmt: pc},
-    y2006: {key:'y06',  title:'Arrivants de 2006', sub:'part des chaînes créées en 2006 qui s’installent ici', fmt: pc},
-    y2018: {key:'y18',  title:'Arrivants de 2018', sub:'part des chaînes créées en 2018 qui s’installent ici', fmt: pc},
-    g1:    {key:'g1',   title:'Habitants du top 1 % de la ville', sub:'les 1 % les plus abonnés de tout Youtopia', fmt: v => fmt(v)},
+    pop:   {key:'pop',  title:'Number of residents', sub:'the higher, the more channels', fmt: v => fmt(v)},
+    subs:  {key:'subs', title:'Share of the city\'s subscribers', sub:'the higher, the bigger the residents\' status', fmt: pc},
+    y2006: {key:'y06',  title:'2006 arrivals', sub:'share of channels created in 2006 that settle here', fmt: pc},
+    y2018: {key:'y18',  title:'2018 arrivals', sub:'share of channels created in 2018 that settle here', fmt: pc},
+    g1:    {key:'g1',   title:'Residents in the city\'s top 1%', sub:'the 1% most-subscribed residents in all of Youtopia', fmt: v => fmt(v)},
     // chapitre III
-    gini:  {key:'gini', title:'Gini des salaires', sub:'0 = tout le monde gagne pareil · 1 = un seul gagne tout', floor:.6, max:.9, fmt: v => fr(v, 2)},
-    t10:   {key:'t10',  title:'Abonnés gardés par le top 10 %', sub:'part des abonnés du quartier aux mains de ses 10 % les plus abonnés', floor:40, fmt: pc},
-    apex:  {key:'apex', title:'Millionnaires et milliardaires', sub:'les 1 % les mieux payés de chaque arrondissement', fmt: v => fmt(v)},
-    lost:  {key:'lost', title:'Salaires qui partent avec le top 1 %', sub:'si le top 1 % de l’arrondissement quittait la ville', fmt: pc},
-    gini99:{key:'gini99', title:'Gini des salaires sans le top 1 %', sub:'même échelle qu’à l’étape « Gini des salaires »', floor:.6, max:.9, fmt: v => fr(v, 2)},
+    gini:  {key:'gini', title:'Salary Gini', sub:'0 = everyone earns the same · 1 = one person earns everything', floor:.6, max:.9, fmt: v => fr(v, 2)},
+    t10:   {key:'t10',  title:'Subscribers held by the top 10%', sub:'share of the district\'s subscribers in the hands of its 10% most-subscribed residents', floor:40, fmt: pc},
+    top1:  {key:'top1', title:'Subscribers held by the top 1%', sub:'share of the district\'s subscribers in the hands of its most-subscribed 1%', floor:15, fmt: pc},
+    apex:  {key:'apex', title:'Millionaires and billionaires', sub:'the best-paid 1% of each district', fmt: v => fmt(v)},
+    lost:  {key:'lost', title:'Salaries that leave with the top 1%', sub:'if the district\'s top 1% left the city', fmt: pc},
+    gini99:{key:'gini99', title:'Salary Gini without the top 1%', sub:'same scale as the "Salary Gini" step', floor:.6, max:.9, fmt: v => fr(v, 2)},
+    // chapitre V (Chapitre_5.ipynb, figure de la cellule 5) : habitants suivis en 2017-18, au moins 10 000 abonnés
+    c5t10: {key:'c5t10', title:'Residents in the city\'s Top 10%', sub:'share of the district\'s residents, 2017-18 · city average: 10%', fmt: pc},
+    c5b50: {key:'c5b50', title:'Residents in the city\'s Bottom 50%', sub:'share of the district\'s residents, 2017-18 · city average: 50%', floor:30, fmt: pc},
+    // chapitre VI : plan à plat, flèches des 5 changements d'arrondissement principal les plus fréquents
+    moves: {key:'pop', flat:true, arcs:true, title:'Changing main district', sub:'the 5 most common changes · thickness and number = observations', fmt: v => fmt(v)},
   };
   function setStep(name){
     const s = STEPS[name]; if (!s) return;
@@ -150,13 +181,14 @@ export function initCantons(root){
     const vals = items.map(i => i.data[s.key]).filter(v => v != null);
     const max = s.max || Math.max(...vals), lo = s.floor || 0;
     items.forEach(i => { const v = i.data[s.key]; i.missing = v == null;
-      i.target = i.missing ? .3 : .6 + 22 * (v - lo) / (max - lo); });
+      i.target = s.flat ? 1 : i.missing ? .3 : .6 + 22 * (v - lo) / (max - lo); });
+    arcsOn = !!s.arcs;
     const nMiss = items.filter(i => i.missing).length;
     // étiquettes : nom + valeur de l'étape ; on affiche en priorité les quartiers les plus hauts
-    items.forEach(i => { const v = i.data[s.key]; i.label.innerHTML = `<b>${i.data.name}</b>${v == null ? '' : '<em>' + s.fmt(v) + '</em>'}`;
+    items.forEach(i => { const v = i.data[s.key]; i.label.innerHTML = `<b>${i.data.name}</b>${v == null || s.flat ? '' : '<em>' + s.fmt(v) + '</em>'}`;
       i.rankVal = v == null ? -1 : v; i.lw = 0; });
     root.querySelector('.legend b').textContent = s.title;
-    root.querySelector('.legend .lsub').textContent = s.sub + (nMiss ? ` · ${nMiss} arrondissements grisés : valeur à fournir` : '');
+    root.querySelector('.legend .lsub').textContent = s.sub + (nMiss ? ` · ${nMiss} greyed-out districts: value to be added` : '');
   }
   const stepEls = [...root.querySelectorAll('.step')];
   setStep(stepEls[0].dataset.step);
@@ -181,16 +213,18 @@ export function initCantons(root){
     selected = it;
     if (!it) { info.classList.remove('on'); return; }
     const d = it.data;
-    info.querySelector('h3').textContent = 'Arrondissement ' + d.name;
-    info.querySelector('.cat').textContent = 'Catégorie YouTube : ' + d.cat;
+    info.querySelector('h3').textContent = 'District: ' + d.name;
+    info.querySelector('.cat').textContent = 'YouTube category: ' + d.cat;
     info.querySelector('dl').innerHTML =
-      `<dt>Habitants</dt><dd>${fmt(d.pop)}</dd><dt>Part de la population</dt><dd>${fr(d.pop/totalPop*100)} %</dd>` +
-      `<dt>Part des abonnés de la ville</dt><dd>${fr(d.subs)} %</dd>` +
-      `<dt>Arrivants 2006 / 2018</dt><dd>${fr(d.y06,1)} % / ${fr(d.y18,1)} %</dd>` +
-      `<dt>Habitants dans le top 1 % de la ville</dt><dd>${d.g1 == null ? '<i>à fournir</i>' : fmt(d.g1)}</dd>` +
-      `<dt>Abonnés gardés par son top 10 %</dt><dd>${fr(d.t10)} %</dd>` +
-      `<dt>Gini des salaires</dt><dd>${fr(d.gini,2)}</dd><dt>Millionnaires et milliardaires</dt><dd>${d.apex}</dd>` +
-      `<dt>Salaires perdus sans eux</dt><dd>${fr(d.lost)} %</dd>`;
+      `<dt>Residents</dt><dd>${fmt(d.pop)}</dd><dt>Share of the population</dt><dd>${fr(d.pop/totalPop*100)}%</dd>` +
+      `<dt>Share of the city's subscribers</dt><dd>${fr(d.subs)}%</dd>` +
+      `<dt>Arrivals 2006 / 2018</dt><dd>${fr(d.y06,1)}% / ${fr(d.y18,1)}%</dd>` +
+      `<dt>Residents in the city's top 1%</dt><dd>${d.g1 == null ? '<i>to be added</i>' : fmt(d.g1)}</dd>` +
+      `<dt>Subscribers held by its top 1%</dt><dd>${fr(d.top1)}%</dd>` +
+      `<dt>Subscribers held by its top 10%</dt><dd>${fr(d.t10)}%</dd>` +
+      `<dt>Salary Gini</dt><dd>${fr(d.gini,2)}</dd><dt>Millionaires and billionaires</dt><dd>${d.apex}</dd>` +
+      `<dt>Salaries lost without them</dt><dd>${fr(d.lost)}%</dd>` +
+      `<dt>Bottom 50% / Top 10% (2017-18)</dt><dd>${d.c5b50}% / ${d.c5t10}%</dd>`;
     info.classList.add('on');
   }
 
@@ -236,6 +270,13 @@ export function initCantons(root){
       it.label.style.opacity = show ? 1 : 0; it.label.style.zIndex = show ? 2 : 1;
       if (show) placed.push(r);
     });
+    // flèches du chapitre VI : fondu à l'entrée et à la sortie de l'étape
+    if (arcLabels.length) {
+      const o = arcMat.opacity + ((arcsOn ? .92 : 0) - arcMat.opacity) * Math.min(1, dt * 4);
+      arcMat.opacity = o; arcs.visible = o > .01;
+      arcLabels.forEach(a => { tmp.copy(a.at).project(cam); a.lab.style.left = (tmp.x+1)/2*W + 'px'; a.lab.style.top = (1-tmp.y)/2*H + 'px';
+        a.lab.style.opacity = o > .5 ? 1 : 0; });
+    }
     renderer.render(scene, cam);
   }
   frame();
