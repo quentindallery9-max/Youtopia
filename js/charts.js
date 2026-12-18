@@ -268,7 +268,7 @@ export function ci(host, {rows, domain, ticks, f, tf = f, left = '', right = '',
     if (right) text(svg, X(0) + 6, 12, right, {size: 12, fill: C.ink2, italic: true});
     if (!narrow) text(svg, W - 4, 30, 'estimate [95% CI]', {size: 12, fill: C.ink2, anchor: 'end', italic: true});
     rows.forEach((r, i) => { const y = 44 + i * rowH + rowH / 2, zero = r.lo <= 0 && r.hi >= 0, col = r.color || (zero ? C.zinc : C.ink);
-      const g = el('g', {'data-tip': `<b>${r.label}</b><br>${f(r.v)} [${f(r.lo)}, ${f(r.hi)}]<br>${zero ? 'the interval contains 0: no conclusion' : 'the interval does not contain 0'}`}, svg);
+      const g = el('g', {'data-tip': `<b>${r.label}</b><br>${f(r.v)} [${f(r.lo)}, ${f(r.hi)}]<br>${zero ? 'the interval contains 0' : 'the interval does not contain 0'}`}, svg);
       el('rect', {x: 0, y: y - rowH / 2, width: W, height: rowH, fill: 'transparent'}, g);
       text(g, lw, y, r.label, {size: narrow ? 12.5 : 14, anchor: 'end', attrs: {'font-weight': r.bold ? 700 : 400}});
       el('line', {x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: col, 'stroke-width': 2.4}, g);
