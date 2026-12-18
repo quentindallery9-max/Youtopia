@@ -1,4 +1,4 @@
-// "our analysis" links: a click opens a window that shows the cells of the final notebook Youtopia.ipynb (code + outputs),
+// "our analysis" links: a click opens a window that shows the cells of the final notebook results.ipynb (code + outputs),
 // presented like the VS Code notebook editor. The data come from js/analyses.js (tools/make_analyses.py).
 // The example button of the prologue (data-nb="ada") opens a small "break slide" about Ada Lovelace instead.
 import { ANALYSES } from './analyses.js';
@@ -47,7 +47,7 @@ function open(key){
   const a = ANALYSES.keys[key]; if (!a) return;
   if (!dlg) build();
   dlg.querySelector('h3').textContent = a.title;
-  // tab: the file the cells come from (Youtopia.ipynb, or story.html for the map of chapter IV)
+  // tab: the file the cells come from (results.ipynb, or story.html for the map of chapter IV)
   const files = [...new Set(a.cells.map(id => ANALYSES.cells[id].nb))];
   dlg.querySelector('.nbfile').textContent = files.join(' · ');
   let section = '';

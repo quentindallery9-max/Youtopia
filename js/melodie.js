@@ -12,7 +12,7 @@ import { CLASSES_MELODIE, byName, fr } from './data.js';
      subs   part des abonnés de Mélodie détenue par la classe   (CLASSES_MELODIE.fortune)
      sal    part des salaires = vues annuelles 2018             (CLASSES_MELODIE.revenu)
      top    idem, le centre est mis en avant
-   Les parts viennent de Youtopia.ipynb, section 2.2 (22 147 habitants de Music suivis en 2018). */
+   Les parts viennent de results.ipynb, section 2.2 (22 147 habitants de Music suivis en 2018). */
 const CL = [
   {key:'bottom50', name:'Bottom 50%', range:'0–50%',   n:50, color:0xE6DCC6, r0:Math.sqrt(.50), r1:1},
   {key:'middle40', name:'Middle 40%', range:'50–90%',  n:40, color:0xC4AA74, r0:Math.sqrt(.10), r1:Math.sqrt(.50)},
