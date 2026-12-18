@@ -3,7 +3,7 @@ import { REDUCED, PAPER, makeRenderer, visibleWatcher, std } from './helpers.js'
 import { CANTONS, CH6, totalPop, fr } from './data.js';
 /* ========================== CANTON MAP ==========================
    Le même plan sert plusieurs fois : chapitre I (#scrolly1), chapitre III (#scrolly3), chapitre V (#scrolly5)
-   et chapitre VI (#scrolly6, avec les flèches des changements d'arrondissement).
+   et chapitre VI (#scrolly6, avec les trajets animés).
    root = la div .scrolly qui contient le plan (.stage) et les cartes (.step). */
 export function initCantons(root){
   if (!root) return;
@@ -11,6 +11,8 @@ export function initCantons(root){
   const rng = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(42);
   const R = (a, b) => a + (b - a) * rng();
   const canvas = root.querySelector('canvas.map');
+  const routeCanvas = root.querySelector('.route-overlay');
+  const routeContext = routeCanvas?.getContext('2d');
   const labelsBox = root.querySelector('.labels');
   const renderer = makeRenderer(canvas, {shadows:true});
   renderer.setClearColor(PAPER);
@@ -128,33 +130,88 @@ export function initCantons(root){
   });
 
 
-  // --- chapitre VI : flèches des changements d'arrondissement principal (Chapitre_6.ipynb, cellule 27) ---
-  // une flèche par changement fréquent, de l'ancien arrondissement vers le nouveau ; épaisseur = nombre de changements.
-  // Elles n'apparaissent qu'aux étapes marquées arcs:true (plan du chapitre VI).
-  const arcs = new THREE.Group(); arcs.visible = false; scene.add(arcs);
-  const arcMat = new THREE.MeshStandardMaterial({color:0x8E2F2F, roughness:.5, transparent:true, opacity:0});
-  const arcLabels = [];
-  const itemOf = cat => items.find(i => i.data.cat === cat || i.data.cat.replace('&', 'and') === cat);
-  const nMax = Math.max(...CH6.moves.map(m => m[2]));
-  CH6.moves.forEach(([from, to, n]) => {
-    const A = itemOf(from), B = itemOf(to); if (!A || !B) return;
-    const dir = B.center.clone().sub(A.center); const dist = dir.length(); dir.normalize();
-    const side = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(2.6);          // décalage : A→B et B→A ne se chevauchent pas
-    const p0 = A.center.clone().addScaledVector(dir, 3.2).add(side).setY(2);
-    const p2 = B.center.clone().addScaledVector(dir, -3.2).add(side).setY(2);
-    const p1 = p0.clone().add(p2).multiplyScalar(.5).add(side.clone().multiplyScalar(1.5)).setY(9 + dist * .45);
-    const curve = new THREE.QuadraticBezierCurve3(p0, p1, p2), r = .35 + .75 * n / nMax;
-    arcs.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, r, 10), arcMat));
-    const tan = curve.getTangent(1), cone = new THREE.Mesh(new THREE.ConeGeometry(r * 2.6, 3, 14), arcMat);
-    cone.position.copy(p2).addScaledVector(tan, -1.2); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan); arcs.add(cone);
-    const lab = document.createElement('span'); lab.className = 'arc'; lab.innerHTML = `<em>${n}</em>`; lab.style.opacity = 0; labelsBox.appendChild(lab);
-    arcLabels.push({lab, at: curve.getPoint(.5)});
-  });
-  let arcsOn = false;
-
   // --- steps ---
   const fmt = n => n.toLocaleString('en-US');
   const pc = v => fr(v, 0) + '%';
+  const stepEls = [...root.querySelectorAll('.step')];
+  const routeColors = ['#8E2F2F', '#5E6E7D', '#546644'];
+  const routes = routeContext ? CH6.moves.slice(0, routeColors.length).map(([from, to, count], i) => ({
+    name: `route-${i}`,
+    from: items.find(item => item.data.cat === from),
+    to: items.find(item => item.data.cat === to),
+    count,
+    color: routeColors[i],
+  })) : [];
+  const routeDuration = 1.65;
+  let activeRoute, routeOverview, routeStart = null;
+  let routeInView = false;
+  const routeLegend = root.querySelector('.legend .lsub');
+  const routeLabel = root.querySelector('.legend b');
+  function setRoute(name) {
+    const route = routes.find(route => route.name === name);
+    if (!route && name !== 'route-overview') return;
+    const overview = !route;
+    if (activeRoute === route && routeOverview === overview) return;
+    activeRoute = route;
+    routeOverview = overview;
+    routeStart = null;
+    const highlighted = new Set((route ? [route] : routes).flatMap(route => [route.from, route.to]));
+    items.forEach(item => {
+      item.missing = !highlighted.has(item);
+      item.target = 1.1;
+      item.rankVal = highlighted.has(item) ? 2 : 0;
+      item.label.textContent = item.data.name;
+      item.lw = 0;
+    });
+    routeLabel.textContent = route ? `${route.from.data.name} → ${route.to.data.name}` : '2.76% change main district';
+    routeLegend.textContent = route ? `${fmt(route.count)} observations` : '4,260 changes out of 154,181 measurable cases';
+  }
+
+  function paintRoutes(width, height, time) {
+    if (!routeContext) return;
+    const ctx = routeContext;
+    ctx.clearRect(0, 0, width, height);
+    if (activeRoute && routeInView) routeStart ??= time;
+    const elapsed = routeStart === null ? 0 : time - routeStart;
+    const shown = activeRoute ? [activeRoute] : routeOverview ? routes : [];
+    shown.forEach(({from, to, color}, index) => {
+      const x0 = from.sx, y0 = from.sy + 7, x1 = to.sx, y1 = to.sy + 7;
+      const cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 27 - index * 10;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.quadraticCurveTo(cx, cy, x1, y1);
+      ctx.stroke();
+      const angle = Math.atan2(y1 - cy, x1 - cx);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1 - 12 * Math.cos(angle - .46), y1 - 12 * Math.sin(angle - .46));
+      ctx.lineTo(x1 - 12 * Math.cos(angle + .46), y1 - 12 * Math.sin(angle + .46));
+      ctx.fill();
+      if (!REDUCED && activeRoute) {
+        for (let i = 0; i < 4; i++) {
+          const progress = elapsed / routeDuration - i * .14;
+          if (progress <= 0 || progress >= 1) continue;
+          const u = 1 - progress;
+          const x = u*u*x0 + 2*u*progress*cx + progress*progress*x1;
+          const y = u*u*y0 + 2*u*progress*cy + progress*progress*y1;
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#F3EEE4';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+      }
+    });
+    if (activeRoute && !REDUCED) {
+      const current = Math.round(activeRoute.count * Math.min(1, elapsed / routeDuration));
+      const label = `${current} observations`;
+      if (routeLegend.textContent !== label) routeLegend.textContent = label;
+    }
+  }
   const STEPS = {
     // chapitre I
     pop:   {key:'pop',  title:'Number of residents', sub:'the higher, the more channels', fmt: v => fmt(v)},
@@ -172,27 +229,30 @@ export function initCantons(root){
     // chapitre V (Chapitre_5.ipynb, figure de la cellule 5) : habitants suivis en 2017-18, au moins 10 000 abonnés
     c5t10: {key:'c5t10', title:'Residents in the city\'s Top 10%', sub:'share of the district\'s residents, 2017-18 · city average: 10%', fmt: pc},
     c5b50: {key:'c5b50', title:'Residents in the city\'s Bottom 50%', sub:'share of the district\'s residents, 2017-18 · city average: 50%', floor:30, fmt: pc},
-    // chapitre VI : plan à plat, flèches des 5 changements d'arrondissement principal les plus fréquents
-    moves: {key:'pop', flat:true, arcs:true, title:'Changing main district', sub:'the 5 most common changes · thickness and number = observations', fmt: v => fmt(v)},
   };
   function setStep(name){
+    if (routes.length) { setRoute(name); return; }
     const s = STEPS[name]; if (!s) return;
     // null = valeur pas encore fournie : canton aplati et grisé
     const vals = items.map(i => i.data[s.key]).filter(v => v != null);
     const max = s.max || Math.max(...vals), lo = s.floor || 0;
     items.forEach(i => { const v = i.data[s.key]; i.missing = v == null;
-      i.target = s.flat ? 1 : i.missing ? .3 : .6 + 22 * (v - lo) / (max - lo); });
-    arcsOn = !!s.arcs;
+      i.target = i.missing ? .3 : .6 + 22 * (v - lo) / (max - lo); });
     const nMiss = items.filter(i => i.missing).length;
     // étiquettes : nom + valeur de l'étape ; on affiche en priorité les quartiers les plus hauts
-    items.forEach(i => { const v = i.data[s.key]; i.label.innerHTML = `<b>${i.data.name}</b>${v == null || s.flat ? '' : '<em>' + s.fmt(v) + '</em>'}`;
+    items.forEach(i => { const v = i.data[s.key]; i.label.innerHTML = `<b>${i.data.name}</b>${v == null ? '' : '<em>' + s.fmt(v) + '</em>'}`;
       i.rankVal = v == null ? -1 : v; i.lw = 0; });
     root.querySelector('.legend b').textContent = s.title;
     root.querySelector('.legend .lsub').textContent = s.sub + (nMiss ? ` · ${nMiss} greyed-out districts: value to be added` : '');
   }
-  const stepEls = [...root.querySelectorAll('.step')];
   setStep(stepEls[0].dataset.step);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStep(e.target.dataset.step); }), {rootMargin:'-45% 0px -45% 0px'});
+  const io = new IntersectionObserver(entries => {
+    const entering = entries.find(entry => entry.isIntersecting);
+    if (entering) {
+      routeInView = true;
+      setStep(entering.target.dataset.step);
+    }
+  }, {rootMargin:'-45% 0px -45% 0px'});
   stepEls.forEach(s => io.observe(s));
 
   // --- interaction: drag to rotate, click to inspect ---
@@ -231,23 +291,34 @@ export function initCantons(root){
   function resize(){
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false);
+    if (routeContext) {
+      const ratio = Math.min(2, devicePixelRatio || 1);
+      routeCanvas.width = Math.round(w * ratio);
+      routeCanvas.height = Math.round(h * ratio);
+      routeContext.setTransform(routeCanvas.width / w, 0, 0, routeCanvas.height / h, 0, 0);
+    }
     // sur grand écran, le plan est décalé vers la droite pour laisser la place aux cartes de texte à gauche
     const a = w/h, vw = w < 760 ? 100 : Math.max(125, 88*a), dx = w < 760 ? 0 : vw * .17;
     // sur téléphone, les cartes de texte sont en bas : on remonte le plan dans la moitié haute
     const dy = w < 760 ? vw/a * .17 : 0;
     cam.left = -vw/2 - dx; cam.right = vw/2 - dx; cam.top = vw/2/a - dy; cam.bottom = -vw/2/a - dy; cam.updateProjectionMatrix();
   }
+  if (routes.length) root.classList.add('routes-ready');
   new ResizeObserver(resize).observe(canvas); resize();
   const vis = visibleWatcher(canvas), clock = new THREE.Clock(), hl = new THREE.Color(0xE3C98A), sel = new THREE.Color(0xC9A24A), tmp = new THREE.Vector3(), grey = new THREE.Color(0xD9D3C7);
   function frame(){
     requestAnimationFrame(frame);
     const dt = Math.min(.05, clock.getDelta()); if (!vis.on) return;
-    if (!drag && !REDUCED) rotT += dt*.03;
+    if (!drag && !REDUCED && !routes.length) rotT += dt*.03;
     rot += (rotT - rot) * Math.min(1, dt*6);
     const el = .74, dist = 200;
     cam.position.set(Math.cos(rot)*Math.cos(el)*dist, Math.sin(el)*dist, Math.sin(rot)*Math.cos(el)*dist);
     cam.lookAt(0, 6, 0);
     const k = REDUCED ? 1 : Math.min(1, dt*3.2);
+    if (routes.length) {
+      cam.zoom += ((routeOverview ? .88 : 1) - cam.zoom) * k;
+      cam.updateProjectionMatrix();
+    }
     const W = canvas.clientWidth, H = canvas.clientHeight;
     items.forEach(it => {
       it.h += (it.target - it.h) * k;
@@ -270,14 +341,8 @@ export function initCantons(root){
       it.label.style.opacity = show ? 1 : 0; it.label.style.zIndex = show ? 2 : 1;
       if (show) placed.push(r);
     });
-    // flèches du chapitre VI : fondu à l'entrée et à la sortie de l'étape
-    if (arcLabels.length) {
-      const o = arcMat.opacity + ((arcsOn ? .92 : 0) - arcMat.opacity) * Math.min(1, dt * 4);
-      arcMat.opacity = o; arcs.visible = o > .01;
-      arcLabels.forEach(a => { tmp.copy(a.at).project(cam); a.lab.style.left = (tmp.x+1)/2*W + 'px'; a.lab.style.top = (1-tmp.y)/2*H + 'px';
-        a.lab.style.opacity = o > .5 ? 1 : 0; });
-    }
     renderer.render(scene, cam);
+    paintRoutes(W, H, clock.elapsedTime);
   }
   frame();
 }

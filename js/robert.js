@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { REDUCED, PAPER, rng, R, makeRenderer, visibleWatcher, tex, std } from './helpers.js';
 
-/* ========================== ROBERT EST ========================== */
+/* ========================== ROBERT EAST ========================== */
 export function initRobert(){
   const host = document.getElementById('robert');
   const canvas = document.createElement('canvas'); host.appendChild(canvas);
@@ -57,53 +57,43 @@ export function initRobert(){
 
   // speech : Robert parle quand un repère [data-say] passe au milieu de l'écran
   const LINES = {
-    prologue: "Welcome! I'm <i>Robert Est</i>, prefect of Youtopia. My cousin <i>West</i> runs another city, <i>Dystopiada</i>. Follow me and I'll show you around mine. Did you see the trophy on the main square? Everyone here dreams of it.",
+    prologue: "Welcome! I'm <i>Robert East</i>, prefect of Youtopia. My cousin <i>West</i> runs another city, <i>Dystopiada</i>. Follow me and I'll show you around mine. Did you see the trophy on the main square? Everyone here dreams of it.",
     sommaire: "Here's the tour programme. Click a chapter and I'll take you there!",
     analyse: "Don't miss the <b>\"our analysis\"</b> buttons: they open our notebooks, with the code and results behind every number.",
-    registre: "Here's my register. Remember two things: <i>subscribers</i> tell you which company you work for, <i>views</i> tell you how much you earn.",
+    registre: "Here's my register. Remember two things: <i>subscribers</i> are your fortune, <i>views</i> are your salary.",
     classes: "And our social classes. Careful: here, even the Bottom 50%, our \"common people\", already have 10,000 subscribers. The truly poor, the peasants, aren't in the census.",
     ch1: "Here's the city map. Fifteen districts, and new residents arriving every year. Do they settle everywhere, or always in the same place?",
     recensement: "My register only sees settled residents: the ones who passed 10,000 subscribers and are still around. Keep that in mind for the whole tour.",
     metier: "Here, everyone sticks to their trade: almost every video stays in its own district.",
     ch2: "Let's come down from the hill. I'll take you to <i>Mélodie</i>, our most populated district. Take a good look at who lives in the nice buildings...",
-    equivalents: "24,285 residents, but as far as subscribers go, it's as if there were only 3,137. A few giants outweigh everyone else.",
     melodie: "Here's Mélodie seen from above. In the middle, the tower of the millionaires and billionaires, with the red disc on the roof. Watch it grow...",
-    gini: "A Gini of 0.87! In Switzerland it's 0.33. Mélodie is far more unequal than a real country.",
     classesMel: "In Mélodie, 1% of residents pocket almost half of all salaries. The Bottom 50% share the crumbs.",
     ch3: "Mélodie, an exception? Let's go back up and compare all fifteen districts. I'll also introduce you to our <i>millionaires and billionaires</i>.",
     classesPays: "It's the same across the city: the top 1% earns more than the whole Middle 40%.",
     forest: "My map from the start, but this time it measures inequality in each district. Scroll down.",
     egalite: "None of my districts comes close to equality. Even the calmest, Escale and Mécanique, are a long way off.",
-    top1: "Our biggest earners? TV channels, labels and kids' brands. 'Street-level' YouTubers are rare at the top.",
     greve: "And if they all left? What would be left... is a city that's still very unequal. Inequality is everywhere, not just at the top.",
     bilan: "My snapshot of the city is taken. Now for the real question: can you climb? My colleagues are waiting for you at the social ladder.",
     // chapitre IV (Chapter_4.ipynb + figure « la route vers le Centre »)
     ch4: "Can you change class in Youtopia? I photographed the city every September to see who moved.",
     photos: "Four snapshots of the city, from 2016 to 2019. I only count residents who show up in two snapshots in a row.",
     classes4: "Every September I redo the ranking. So you can grow... and still slip down, if the others grow faster.",
-    ville4: "In a year, more than eight residents in ten keep their class. The ladder exists, but it's slow.",
     route: "Five ring districts, from poorest to richest. Scroll down and follow the moves.",
     arr4: "Only Spectacle, Ludie and Mélodie have enough residents in every class for a full matrix.",
     cohortes: "Between 2016 and 2017, the top of the city was turned upside down: from 565 residents in the top 1%, the 2016 cohort drops to 3.",
     inondation: "Newcomers at the bottom of the city: are they the ones pushing the others up? Let's check.",
-    bilan4: "You can climb, but almost always one floor at a time. And even in the Centre, nothing is guaranteed.",
     // chapitre V (Chapitre_5.ipynb)
     ch5: "Around here, they keep telling you hard work pays. Does posting more really mean succeeding more? And equally for everyone?",
     suivis: "For this chapter, I follow settled residents: at least 10,000 subscribers at the start of each year.",
-    c5plan: "My map again. Look where the big companies live: it's not the same everywhere!",
-    publier: "In Gazette, the median resident posts about 3.5 videos a week; in Mélodie, 0.3. So let's compare everyone with their neighbours.",
+    c5plan: "My map again. Look where the richest residents live: it's not the same everywhere!",
     reussite: "Success isn't only about gaining subscribers. My score combines three measures, each one compared with the neighbours.",
-    travail: "Jérémy built a work score: posting a lot, regularly, and without long breaks.",
-    specialistes: "Sticking to your trade? With a similar number of videos, specialists have more subscribers. A link, not proof.",
-    bilan5: "Working goes with more success, about equally in every class. But among those who work the most, 3 in 10 stay under 50.",
     // chapitre VI (Chapitre_6.ipynb)
+    verdict: "Last stop: the verdict. Can anyone really make it in Youtopia?",
     ch6: "Does changing your habits pay off? Speeding up, slowing down, or even moving to another district...",
     rythme: "I compare two blocks of twelve weeks. Speeding up, slowing down, or staying steady: who grows the most afterwards?",
     onze: "Eleven videos each, but not the same story. Does the past still matter?",
     demenager: "Some residents change their main district. Let's follow their moves on my map.",
     memeDepart: "Let's compare residents who started in the same district, with the same number of videos. Does the gap hold?",
-    conclure6: "Keep this in mind: these are links, not causes.",
-    bilan6: "Speeding up goes with a bit more growth, slowing down with a bit less. Moving? No way to tell.",
   };
   const bubble = document.getElementById('bubble'), say = document.getElementById('say');
   let talking = 0, current = null, muted = false, hideTimer = 0;

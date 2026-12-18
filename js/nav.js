@@ -6,7 +6,9 @@
 // Tout est lu dans la page (titres h2, parties .part et cartes .step) : la barre reste juste si on ajoute une partie.
 // Elle est cachée sur la grande carte du début, et ne dépend pas de Three.js.
 
-const ROMAN = {prologue: 'Prologue', ch1: 'I', ch2: 'II', ch3: 'III', ch4: 'IV', ch5: 'V', ch6: 'VI', ch7: 'VII'};
+const ROMAN = {prologue: 'Prologue', ch1: 'I', ch2: 'II', ch3: 'III', ch4: 'IV', ch5: 'V', ch6: 'VI', verdict: 'Verdict'};
+// label of a chapter in the bar and the panel: "Chapter IV", or "Prologue" / "Verdict" as they are
+const label = c => /^[IVX]+$/.test(c.short) ? 'Chapter ' + c.short : c.short;
 const clean = t => t.replace(/\s+/g, ' ').trim();
 const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
@@ -33,7 +35,7 @@ export function initNav(){
   const bar = document.createElement('nav');
   bar.className = 'navbar'; bar.setAttribute('aria-label', 'Where am I in the story?');
   bar.innerHTML = `<button class="navtoc" aria-expanded="false" aria-controls="navpanel"><span class="burger" aria-hidden="true"></span>Contents</button>
-    <ol class="navchaps">${chapters.map(c => `<li><a href="#${c.id}" data-ch="${c.id}" title="${esc(c.short === 'Prologue' ? c.title : 'Chapter ' + c.short + ' · ' + c.title)}">${c.short}</a></li>`).join('')}</ol>
+    <ol class="navchaps">${chapters.map(c => `<li><a href="#${c.id}" data-ch="${c.id}" title="${esc(/^[IVX]+$/.test(c.short) ? 'Chapter ' + c.short + ' · ' + c.title : c.title)}">${c.short}</a></li>`).join('')}</ol>
     <a class="navpart" href="#"><span class="pn"></span><span class="pt"></span></a>
     <span class="navprog" aria-hidden="true"><i></i></span>`;
   document.body.appendChild(bar);
@@ -41,9 +43,9 @@ export function initNav(){
   // ---- le sommaire déroulant : tous les chapitres et leurs parties ----
   const panel = document.createElement('div');
   panel.className = 'navpanel'; panel.id = 'navpanel'; panel.hidden = true;
-  panel.innerHTML = `<ol>${chapters.map(c => `<li class="pc" data-ch="${c.id}"><a href="#${c.id}" class="pch"><span class="sc">${c.short === 'Prologue' ? 'Prologue' : 'Chapter ' + c.short}</span>${esc(c.title)}</a>` +
+  panel.innerHTML = `<ol>${chapters.map(c => `<li class="pc" data-ch="${c.id}"><a href="#${c.id}" class="pch"><span class="sc">${label(c)}</span>${esc(c.title)}</a>` +
     (c.parts.length ? `<ol>${c.parts.map(p => `<li><a href="#${p.id}" data-part="${p.id}"><span class="pn">${esc(p.num)}</span>${esc(p.title)}</a></li>`).join('')}</ol>` : '') + '</li>').join('')}` +
-    (sources ? `<li class="pc"><a href="#sources" class="pch"><span class="sc">End</span>Sources and method</a></li>` : '') + '</ol>';
+    (sources ? `<li class="pc"><a href="#sources" class="pch"><span class="sc">End</span>Sources</a></li>` : '') + '</ol>';
   document.body.appendChild(panel);
 
   const btn = bar.querySelector('.navtoc');
@@ -77,8 +79,8 @@ export function initNav(){
     if (part !== curPart) {
       curPart = part;
       if (part) { pn.textContent = part.num; pt.textContent = part.title; partLink.href = '#' + part.id; }
-      else if (ch) { pn.textContent = ch.short === 'Prologue' ? 'Prologue' : 'Chapter ' + ch.short; pt.textContent = ch.title; partLink.href = '#' + ch.id; }
-      else { pn.textContent = ''; pt.textContent = sources ? 'Sources and method' : ''; partLink.href = '#sources'; }
+      else if (ch) { pn.textContent = label(ch); pt.textContent = ch.title; partLink.href = '#' + ch.id; }
+      else { pn.textContent = ''; pt.textContent = sources ? 'Sources' : ''; partLink.href = '#sources'; }
       panel.querySelectorAll('a[data-part]').forEach(a => a.classList.toggle('on', !!part && a.dataset.part === part.id));
     }
     // fil de lecture : avancement dans le chapitre en cours

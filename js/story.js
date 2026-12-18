@@ -1,7 +1,7 @@
 // Chiffres du texte + graphiques 2D. Ce module ne dépend PAS de Three.js :
 // si la 3D ne charge pas (pas d'Internet, pas de WebGL), le texte et les graphiques restent là.
 // Vocabulaire (registre du drive) : chaîne = habitant, catégorie = arrondissement,
-// abonnés = taille de l'entreprise / statut, vues = salaire.
+// abonnés = fortune / statut social, vues = salaire.
 import { CANTONS, NATION, CLASSES, CLASSES_MELODIE, GINI_TIME, SWISS_GINI, TOP10, TOP1_VILLE, EFF_N, CH4, CH5, CH6, byName, totalPop, top4, fr } from './data.js';
 import { C, hbar, dumbbell, forest, stacked, line, scale, lorenz, shift, ci, heat, pct } from './charts.js';
 import { initAscenseur } from './ascenseur.js';
@@ -32,7 +32,7 @@ const draw = (id, fn, opts) => { const n = $(id); if (n) try { fn(n, opts); } ca
 // si l'export contient top01 (99,9-100), il est ajouté comme cinquième classe et top1 devient 99-99,9
 const hasTop01 = CLASSES.fortune.top01 != null;
 const CLASS_KEYS = [{key: 'bottom50', name: 'Bottom 50%', range: 'ranks 0–50'}, {key: 'middle40', name: 'Middle 40%', range: 'ranks 50–90'},
-  {key: 'upper9', name: 'Upper 9%', range: 'ranks 90–99'}, {key: 'top1', name: 'Top 1%', range: hasTop01 ? 'ranks 99–99.9' : 'ranks 99–100'},
+  {key: 'upper9', name: 'Upper 9%', range: 'ranks 90–99'}, {key: 'top1', name: hasTop01 ? 'Next 0.9%' : 'Top 1%', range: hasTop01 ? 'ranks 99–99.9' : 'ranks 99–100'},
   ...(hasTop01 ? [{key: 'top01', name: 'Top 0.1%', range: 'ranks 99.9–100'}] : [])];
 
 /* ---------- Chapitre I ---------- */

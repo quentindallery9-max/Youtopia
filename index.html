@@ -10,13 +10,14 @@
 <link href="css/style.css" rel="stylesheet"/>
 </head>
 <body>
+<div aria-hidden="true" class="margin-plan"></div>
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
 <canvas aria-label="Relief view of the city of Youtopia, with the trophy in the centre" id="city"></canvas>
 <div class="cartouche">
 <span class="sc">YouNiverse 2005-2019</span>
 <h1>Youtopia</h1>
-<p class="sub">In 2005, millions of strangers found a city and call it Youtopia. Fourteen years on, some are still in their small flat while others have been able to buy big houses. But can everyone really make it?</p>
+<p class="sub">In 2005, millions of strangers founded a city and called it Youtopia. Fourteen years on, some are still in their small flat while others have been able to buy big houses. But can everyone really make it?</p>
 <div class="rule"></div>
 <p class="by">An investigation by the Dataholics team · EPFL, CS-401</p>
 </div>
@@ -24,7 +25,7 @@
 <circle fill="none" r="44" stroke="#1F1C17" stroke-width=".8"></circle><circle fill="none" r="38" stroke="#1F1C17" stroke-width=".4"></circle>
 <g fill="#1F1C17"><path d="M0-42 L5 0 L0 5 L-5 0Z"></path><path d="M0 42 L5 0 L0-5 L-5 0Z" fill="#F3EEE4" stroke="#1F1C17" stroke-width=".7"></path>
 <path d="M42 0 L0 4 L-4 0 L0-4Z" fill="#A8832F"></path><path d="M-42 0 L0 4 L4 0 L0-4Z" fill="#F3EEE4" stroke="#1F1C17" stroke-width=".7"></path></g>
-<g fill="#1F1C17" font-family="Times New Roman, serif" font-size="9" text-anchor="middle"><text y="-46">N</text><text y="53">S</text><text fill="#A8832F" x="50" y="3">E</text><text x="-50" y="3">O</text></g>
+<g fill="#1F1C17" font-family="Times New Roman, serif" font-size="9" text-anchor="middle"><text y="-46">N</text><text y="53">S</text><text fill="#A8832F" x="50" y="3">E</text><text x="-50" y="3">W</text></g>
 </svg>
 <a aria-label="Scroll down to the prologue" class="cue" href="#prologue"><svg aria-hidden="true" viewbox="0 0 24 40"><path d="M12 2v32M3 25l9 10 9-10" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 </header>
@@ -36,23 +37,21 @@
 <div class="orn">✦</div>
 </div>
 <div class="col">
-<div class="robert-says"><p>Hello, and welcome! I'm Robert Est, prefect of Youtopia, and I'm the one showing you around today. Our city was founded in 2005. Since then, people from all over the world have moved here with one promise in their pocket: here, anyone can make it. With this tour, I want to see if that's true.</p></div>
+<div class="robert-says"><p>Hello, and welcome! I'm Robert East, prefect of Youtopia, and I'm the one showing you around today. Our city was founded in 2005. Since then, people from all over the world have moved here with one promise in their pocket: here, anyone can make it. With this tour, I want to see if that's true.</p></div>
 <p class="lede">Youtopia is YouTube seen as a city. Each channel is a resident, each category a district. To get around, I carry the city register under my arm: the <em class="k">YouNiverse</em> dataset. It covers 136,470 English-speaking channels: their profile, the metadata of their 73 million videos, their comments, and a week-by-week record, from 2015 to 2019, of their subscribers, views and number of videos.</p>
 <nav aria-label="Contents" class="toc" data-say="sommaire">
 <span class="sc">The tour programme</span>
-<ol>
-<li><a href="#prologue"><span class="sc">Prologue</span><b>Welcome to Youtopia</b></a></li>
-<li><a href="#ch1"><span class="sc">Chapter I</span><b>The founding</b><i>a city that looks diverse</i></a></li>
-<li><a href="#ch2"><span class="sc">Chapter II</span><b>Zooming in on Mélodie</b><i>up close, everything is unequal</i></a></li>
-<li><a href="#ch3"><span class="sc">Chapter III</span><b>Zooming out</b><i>the same story everywhere?</i></a></li>
-<li><a href="#ch4"><span class="sc">Chapter IV</span><b>The social ladder</b><i>can you climb?</i></a></li>
-<li><a href="#ch5"><span class="sc">Chapter V</span><b>Work and success</b><i>does posting more mean succeeding more?</i></a></li>
-<li><a href="#ch6"><span class="sc">Chapter VI</span><b>Daring</b><i>changing pace, changing district</i></a></li>
-<li><a href="#sources"><span class="sc">End</span><b>Sources and method</b></a></li>
+<ol class="circles">
+<li><a href="#ch1"><span class="disc"><span class="rn">I</span><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M7 13l11-4 12 4 11-4v26l-11 4-12-4-11 4z"/><path d="M18 9v26M30 13v26"/><path d="M24 17c-3 0-5 2-5 5 0 4 5 8 5 8s5-4 5-8c0-3-2-5-5-5z" fill="currentColor" stroke="none" opacity=".85"/></svg></span><b>The founding</b><i>a city that looks diverse</i></a></li>
+<li><a href="#ch2"><span class="disc"><span class="rn">II</span><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M18 33V12l17-4v21"/><path d="M18 18l17-4"/><ellipse cx="14" cy="33" rx="4.5" ry="3.4" fill="currentColor" stroke="none"/><ellipse cx="31" cy="29" rx="4.5" ry="3.4" fill="currentColor" stroke="none"/></svg></span><b>Zooming in on Mélodie</b><i>up close, everything is unequal</i></a></li>
+<li><a href="#ch3"><span class="disc"><span class="rn">III</span><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10" stroke-width="3"/><path d="M14 27v-4M18 27v-7M22 27v-3M26 27v-12" stroke-width="2.4"/></svg></span><b>Zooming out</b><i>the same story everywhere?</i></a></li>
+<li><a href="#ch4"><span class="disc"><span class="rn">IV</span><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M16 6v36M32 6v36"/><path d="M16 12h16M16 19h16M16 26h16M16 33h16"/></svg></span><b>The social ladder</b><i>can you climb?</i></a></li>
+<li><a href="#ch5"><span class="disc"><span class="rn">V</span><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="6" y="15" width="25" height="18" rx="2.5"/><path d="M31 21l11-6v18l-11-6z"/><circle cx="14" cy="11" r="3.2"/><circle cx="23" cy="11" r="3.2"/></svg></span><b>Work and success</b><i>does posting more mean succeeding more?</i></a></li>
+<li><a href="#ch6"><span class="disc"><span class="rn">VI</span><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 7v35"/><path d="M24 11h13l4 4-4 4H24z"/><path d="M24 23H11l-4 4 4 4h13z"/><path d="M19 42h10"/></svg></span><b>Daring</b><i>changing pace, changing district</i></a></li>
 </ol>
 <p>Click a chapter to go straight there. Throughout the tour, the bar at the top of the screen shows which chapter and part we're in; its "Contents" button lists every part.</p>
 </nav>
-<div class="robert-says" data-say="analyse"><p>One tip before we start. Under my numbers and charts you'll often see this button: <a class="nb-link" data-nb="apercu" href="#">our analysis</a>. Click it! It opens the Dataholics notebook that computed that number, with the code and the results. No need to take my word for it, you can check everything.</p></div>
+<div class="robert-says" data-say="analyse"><p>One tip before we start. Under my numbers and charts you'll often see this button: <a class="nb-link" data-nb="ada" href="#">our analysis</a>. Click it! It opens the Dataholics notebook that computed that number, with the code and the results. No need to take my word for it, you can check everything.</p></div>
 <div class="figures four">
 <div><div class="n">136,470</div><p>residents counted, i.e. English-speaking channels</p></div>
 <div><div class="n">15</div><p>districts, one per YouTube category</p></div>
@@ -77,12 +76,10 @@
 <tr><td>Platform created in 2005</td><td>The city is founded</td></tr>
 <tr><td>15 categories</td><td>15 districts</td></tr>
 <tr><td>Channel</td><td>Resident</td></tr>
-<tr><td>Subscribers</td><td>Size of the company the resident works for, and so their status (employee &lt; manager &lt; CEO)</td></tr>
+<tr><td>Subscribers</td><td>Fortune, and so social status</td></tr>
 <tr><td>Views</td><td>Salary</td></tr>
 <tr><td>Top 1%, often labels and TV channels</td><td>Millionaires and billionaires</td></tr>
 <tr><td>Channels from the bottom that reach the top</td><td>Self-made</td></tr>
-<tr><td>Long stretch without a video (dormancy)</td><td>Unemployment</td></tr>
-<tr><td>Half-life of attention</td><td>Efficiency at work</td></tr>
 <tr><td>Under 10,000 subscribers</td><td>Peasants: they don't work in the city</td></tr>
 </tbody>
 </table>
@@ -94,7 +91,7 @@
 <tr><td><span class="sw" style="background:#E1D7C1"></span>Bottom 50%</td><td>0 – 50</td><td>10k-42k</td><td>68,246</td><td>4.3%</td></tr>
 <tr><td><span class="sw" style="background:#C4B28A"></span>Middle 40%</td><td>50 – 90</td><td>42k-440k</td><td>54,588</td><td>22.7%</td></tr>
 <tr><td><span class="sw" style="background:#8C733F"></span>Upper 9%</td><td>90 – 99</td><td>440k-3.5M</td><td>12,271</td><td>39.8%</td></tr>
-<tr><td><span class="sw" style="background:#2B241A"></span>Top 1%</td><td>99 – 99.9</td><td>3.5M-15.3M</td><td>1,230</td><td>23.3%</td></tr>
+<tr><td><span class="sw" style="background:#2B241A"></span>Next 0.9%</td><td>99 – 99.9</td><td>3.5M-15.3M</td><td>1,230</td><td>23.3%</td></tr>
 <tr><td><span class="sw" style="background:#B8902F"></span>Top 0.1%</td><td>99.9 – 100</td><td>15.3M-112M</td><td>135</td><td>9.9%</td></tr>
 </tbody>
 </table>
@@ -120,8 +117,8 @@
 <div class="hint">Click a district to read its profile · drag to rotate the map</div>
 </div>
 <div class="steps">
-<div class="step" data-step="pop"><div class="card"><span class="sc">I · 1</span><h4>Fifteen districts, with very uneven populations</h4><p>Four districts, Mélodie, Spectacle, Ludie and Confidence, house 63% of residents. But none dominates on its own: Mélodie, the most populated, has only 18%. Concorde, the smallest, has fewer than a thousand.</p><a class="nb-link" data-nb="habitants" href="#">our analysis</a></div></div>
-<div class="step" data-step="subs"><div class="card"><span class="sc">I · 2</span><h4>Which districts attract the residents with the biggest status?</h4><p>Let's count subscribers, that is, the size of the companies the residents work for, and so their status in society. Spectacle comes first with 24% of all subscribers, ahead of Mélodie (21%). Ludie, despite its large population, drops to 12%. Unlike Spectacle, Confidence houses 14% of residents but has only 9% of subscribers.</p><a class="nb-link" data-nb="habitants" href="#">our analysis</a></div></div>
+<div class="step" data-step="pop"><div class="card"><span class="sc">I · 1</span><h4>Fifteen districts, with very uneven populations</h4><p>Four districts, Mélodie, Spectacle, Ludie and Confidence, house 63% of residents. But none dominates on its own: Mélodie, the most populated, has only 18% of the population. Concorde, the smallest, has fewer than a thousand.</p><a class="nb-link" data-nb="habitants" href="#">our analysis</a></div></div>
+<div class="step" data-step="subs"><div class="card"><span class="sc">I · 2</span><h4>Which districts attract the biggest fortunes?</h4><p>Let's count subscribers, that is, the residents' fortune, and so their status in society. Spectacle comes first with 24% of all subscribers, ahead of Mélodie (21%). Ludie, despite its large population, drops to 12%. Unlike Spectacle, Confidence houses 14% of residents but has only 9% of subscribers.</p><a class="nb-link" data-nb="habitants" href="#">our analysis</a></div></div>
 <div class="step" data-step="y2006"><div class="card"><span class="sc">I · 3</span><h4>The pioneers of 2006</h4><p>The height shows where the residents who arrived in 2006 settled. They spread out more or less everywhere: Mélodie took in 21%, Spectacle 15% and Ludie 11%.</p><a class="nb-link" data-nb="arrivants" href="#">our analysis</a></div></div>
 <div class="step" data-step="y2018"><div class="card"><span class="sc">I · 4</span><h4>The newcomers of 2018</h4><p>Twelve years later, they crowd into Confidence (28%), Spectacle (20%) and Ludie (16%). Mélodie now attracts only 10%.</p><a class="nb-link" data-nb="arrivants" href="#">our analysis</a></div></div>
 <div class="step" data-step="g1"><div class="card"><span class="sc">I · 5</span><h4>Where do the city's 1% most-subscribed residents live?</h4><p>Take the 1% most-subscribed residents in all of Youtopia, 1,364 people, and count how many live in each district. <span id="g1Txt"></span></p><a class="nb-link" data-nb="top1_ville" href="#">our analysis</a></div></div>
@@ -163,7 +160,7 @@
 </div>
 <div class="next col">
 <span class="sc">Coming up · Chapter II</span>
-<p>But inside a district, who runs the big companies?</p>
+<p>But inside a district, who holds the fortune?</p>
 </div>
 </section>
 <!-- ================= CHAPITRE II ================= -->
@@ -179,28 +176,28 @@
 <div><div class="n">24,285</div><p>residents in Mélodie</p></div>
 <div><div class="n">3,137</div><p>"equivalent" residents: subscribers are spread as if there were only 3,137 residents of the same size</p></div>
 <div><div class="n">41%</div><p>of the district's subscribers belong to the most-subscribed 1%</p></div>
-<div><div class="n">0.868</div><p>salary Gini, against 0.33 for incomes in Switzerland</p></div>
+<div><div class="n">0.868</div><p>salary Gini (0 = everyone earns the same, 1 = one resident earns everything), against 0.33 for incomes in Switzerland</p></div>
 </div>
 <p class="nb"><a class="nb-link" data-nb="melodie" href="#">our analysis</a></p>
 </div>
 <div class="scrolly" id="scrollyMel">
 <div class="stage">
-<canvas aria-label="The Mélodie district in relief: a hundred buildings, one per percent of residents" class="map"></canvas>
+<canvas aria-label="The Mélodie district in relief: four rings, one per social class" class="map"></canvas>
 <div aria-hidden="true" class="labels tower"></div>
-<div class="legend"><span class="sc">Building height</span><b>Residents</b><span class="lsub"></span></div>
+<div class="legend"><span class="sc">Ring height</span><b>Residents</b><span class="lsub"></span></div>
 <ul aria-label="Mélodie's classes" class="classkey"></ul>
 <aside aria-live="polite" class="info"><button aria-label="Close the profile">×</button><h3></h3><div class="cat"></div><dl></dl></aside>
-<div class="hint">Click a building to read its profile · drag to rotate the district</div>
+<div class="hint">Click a ring to read its class · drag to rotate the district</div>
 </div>
 <div class="steps">
-<div class="step" data-step="pop"><div class="card"><span class="sc">II · 1</span><h4>Welcome to Mélodie</h4><p>Here's the district seen from above. Each building stands for 1% of residents: 100 buildings in all. The richest live in the middle, the poorest on the edges. For now, all the buildings are the same height, because each one houses the same number of people.</p></div></div>
-<div class="step" data-step="subs"><div class="card"><span class="sc">II · 2</span><h4>Who has the subscribers?</h4><p>Now the height shows the share of the district's subscribers held by each building. The tower in the middle, 1% of residents, holds 41% of subscribers. The 50 buildings of the Bottom 50%, half the district, have just 3% between them.</p><a class="nb-link" data-nb="classes_melodie" href="#">our analysis</a></div></div>
-<div class="step" data-step="sal"><div class="card"><span class="sc">II · 3</span><h4>And salaries?</h4><p>With salaries, meaning one year of views (October 2018 to September 2019), it's even clearer: the millionaires' and billionaires' tower takes 46% of salaries, the Bottom 50% only 2%. Add the Upper 9% and the top 10% takes 81% of the district's salaries.</p><a class="nb-link" data-nb="classes_melodie" href="#">our analysis</a></div></div>
-<div class="step" data-step="top"><div class="card"><span class="sc">II · 4</span><h4>Who lives in the tower?</h4><p>222 millionaires and billionaires. Mélodie's biggest earners are music labels, mostly Indian: T-Series (35 billion views in a year), Zee Music Company (8.3 billion) and Wave Music (7.7 billion).</p><a class="nb-link" data-nb="apex_melodie" href="#">our analysis</a></div></div>
+<div class="step" data-step="pop"><div class="card"><span class="sc">II · 1</span><h4>Welcome to Mélodie</h4><p>Here's the district seen from above. Of its 24,285 residents, 22,147 were tracked in 2018: they are the ones ranked here. Each ring is a social class: the richest live in the middle, the poorest on the edges. The bigger the ring, the more residents live there: half the district in the Bottom 50%, just 1% in the centre. For now, all the rings are at the same height.</p></div></div>
+<div class="step" data-step="subs"><div class="card"><span class="sc">II · 2</span><h4>Who has the subscribers?</h4><p>Now the height of each ring shows the share of the district's subscribers held by its class. The centre, 1% of residents, holds 41% of subscribers. The Bottom 50%, half the district, has just 3% between them.</p><a class="nb-link" data-nb="classes_melodie" href="#">our analysis</a></div></div>
+<div class="step" data-step="sal"><div class="card"><span class="sc">II · 3</span><h4>And salaries?</h4><p>With salaries, meaning one year of views (October 2018 to September 2019), it's even clearer: the millionaires and billionaires in the centre take 46% of salaries, the Bottom 50% only 2%. Add the Upper 9% and the top 10% takes 81% of the district's salaries.</p><a class="nb-link" data-nb="classes_melodie" href="#">our analysis</a></div></div>
+<div class="step" data-step="top"><div class="card"><span class="sc">II · 4</span><h4>Who lives in the centre?</h4><p>222 millionaires and billionaires, the best-paid 1% of the 22,147 residents. Mélodie's biggest earners are music labels, mostly Indian: T-Series (35 billion views in a year), Zee Music Company (8.3 billion) and Wave Music (7.7 billion).</p><a class="nb-link" data-nb="apex_melodie" href="#">our analysis</a></div></div>
 </div>
 </div>
 <div class="col">
-<div class="part" data-say="equivalents">
+<div class="part">
 <span class="sc">II · 5</span>
 <h3>24,285 residents, <i>but the equivalent of 3,137</i></h3>
 </div>
@@ -219,15 +216,15 @@
 <p>In the last case there are still 4 residents. But since one of them has almost all the subscribers, it's almost as if there were only one. It isn't a group of residents who own everything: it's a measure of inequality.</p>
 </div>
 <p class="nb"><a class="nb-link" data-nb="equivalents" href="#">our analysis</a></p>
-<div class="part" data-say="gini">
+<div class="part">
 <span class="sc">II · 6</span>
 <h3>Pay inequality: <i>the Gini coefficient</i></h3>
 </div>
-<p>On to salaries, meaning the year's views. We measure their inequality within the YouTube ecosystem with the Gini coefficient, as economists do. In Switzerland it's about <b>0.33</b>. In Mélodie it reaches <b>0.868</b>, the same as the whole city (0.865). And even if the richest residents decided to leave, it would still be <b>0.78</b>.</p>
+<p>On to salaries, meaning the year's views. We measure their inequality within the YouTube ecosystem with the Gini coefficient, as economists do. It goes from 0, when everyone earns the same, to 1, when a single resident earns everything. In Switzerland it's about <b>0.33</b>. In Mélodie it reaches <b>0.868</b>, the same as the whole city (0.865). And even if the richest residents decided to leave, it would still be <b>0.78</b>.</p>
 <figure class="chart">
 <figcaption><span class="sc">Figure II · b</span><b>Mélodie on the inequality scale</b></figcaption>
 <div class="plot" data-label="Gini coefficients: Switzerland, Youtopia, Mélodie and other districts" id="chGiniScale"></div>
-<p class="src">Gini of yearly views (October 2018 to September 2019). "Without the richest": Mélodie without the district's best-paid 1% (221 residents).</p>
+<p class="src">Gini of yearly views (October 2018 to September 2019). "Without the richest": Mélodie without the district's best-paid 1%.</p>
 </figure>
 <p class="nb"><a class="nb-link" data-nb="gini" href="#">our analysis</a></p>
 <figure class="chart">
@@ -269,12 +266,6 @@
 <p class="src">The whole city (120,866 residents tracked in 2018). Subscribers: residents ranked by subscribers; salaries: ranked by salary.</p>
 </figure>
 <p class="nb"><a class="nb-link" data-nb="classes_ville" href="#">our analysis</a></p>
-<figure class="chart">
-<figcaption><span class="sc">Figure III · b</span><b>And over time? Subscribers even out, salaries concentrate</b></figcaption>
-<div class="plot" data-label="Gini of subscribers and salaries for the same 83,612 residents, 2016 then 2018" id="chTime"></div>
-<p class="src">The same 83,612 residents, present in 2016, 2017 and 2018. The further right a dot is, the more concentrated the wealth.</p>
-</figure>
-<p class="nb"><a class="nb-link" data-nb="temps" href="#">our analysis</a></p>
 </div>
 <div class="col"><div class="robert-says" data-say="forest"><p>I'm getting my map out again. This time the heights don't count residents: they measure inequality inside each district.</p></div></div>
 <div class="scrolly" id="scrolly3">
@@ -307,7 +298,7 @@
 </figure>
 <p class="nb"><a class="nb-link" data-nb="egalite" href="#">our analysis</a></p>
 <p>So Youtopia's districts <b>differ from one another</b>, but <b>inside each one</b>, everything is highly concentrated.</p>
-<div class="part" data-say="top1">
+<div class="part">
 <span class="sc">III · 9</span>
 <h3>Who are <i>the millionaires and billionaires?</i></h3>
 </div>
@@ -330,7 +321,7 @@
 <p class="src">Median age (years) on 1 October 2018. Mann-Whitney across the whole city: p = 0.014, r = 0.04 (a significant but tiny difference).</p>
 </figure>
 <p class="nb"><a class="nb-link" data-nb="age" href="#">our analysis</a></p>
-<div class="robert-says" data-say="bilan"><p>That's my snapshot of Youtopia. From above, the city looks diverse, but on every street it's very unequal, and it's the same in every district. At the top you mostly find companies rather than individual creators. But a snapshot can't tell you whether you can climb...</p></div>
+<div class="robert-says" data-say="bilan"><p>That's my snapshot of Youtopia. From above, the city looks diverse, but on every street it's very unequal, and it's the same in every district. At the very top you find TV channels and labels rather than individual creators. But a snapshot can't tell you whether you can climb...</p></div>
 </div>
 <div class="next col">
 <span class="sc">Coming up · Chapter IV</span>
@@ -348,11 +339,11 @@
 </div>
 <div class="col">
 <div class="robert-says"><p>People often ask me whether you can change class in Youtopia. Can a resident from the Bottom 50% ever join the millionaires and billionaires? To find out, I photographed the city every September and looked at who had changed class.</p></div>
-<p>Each resident has two measures of their place in the city: their cumulative <b>views</b> (their salary) and their <b>subscribers</b> (the size of their company). We look at them separately. We count how often residents change class within a year, across the city and in each district.</p>
+<p>Each resident has two measures of their place in the city: their cumulative <b>views</b> and their <b>subscribers</b>. We look at them separately. We count how often residents change class within a year, across the city and in each district.</p>
 <div class="figures">
-<div><div class="n">84.1%</div><p>of residents keep their salary class from one year to the next (views, 284,116 one-year transitions, 2016-2019).</p></div>
-<div><div class="n">5</div><p>transitions out of 142,438 starting in the lowest-paid half reach the top 1% within a year.</p></div>
-<div><div class="n">73.2%</div><p>of residents in the top 1% of salaries are still there a year later.</p></div>
+<div><div class="n">84.1%</div><p>of residents keep their class by views from one year to the next (284,116 one-year transitions, 2016-2019).</p></div>
+<div><div class="n">5</div><p>transitions out of 142,438 starting in the bottom half by views reach the top 1% within a year.</p></div>
+<div><div class="n">73.2%</div><p>of residents in the top 1% by views are still there a year later.</p></div>
 </div>
 <div class="part" data-say="photos">
 <span class="sc">IV · 1</span>
@@ -375,7 +366,7 @@
 <h3>The classes: <i>every September, we redo the ranking</i></h3>
 </div>
 <p>This chapter uses the <b>five citywide classes</b>: Bottom 50%, Middle 40%, Upper 9%, Next 0.9% and Top 0.1%. The last two together make up our millionaires and billionaires. In each snapshot, views and subscribers are ranked <b>separately</b>, among <b>all residents observed</b>. Shared citywide boundaries make the classes comparable from one district to another. Recomputing them every year measures a resident's <b>position</b> relative to the others, not their growth. Ties get their average rank.</p>
-<p>To leave the Bottom 50% of salaries in September 2019, you needed about <b>8.8 million</b> cumulative views. To enter the Top 0.1%, about <b>5.8 billion</b>.</p>
+<p>To leave the Bottom 50% by views in September 2019, you needed about <b>8.8 million</b> cumulative views. To enter the Top 0.1%, about <b>5.8 billion</b>.</p>
 <p class="nb"><a class="nb-link" data-nb="c4_classes" href="#">our analysis</a></p>
 <div class="box">
 <span class="sc">Method · the transition matrix</span>
@@ -383,7 +374,7 @@
 <p class="formula">P<sub>ij</sub> = n<sub>ij</sub> / Σ<sub>j</sub> n<sub>ij</sub></p>
 <p>n<sub>ij</sub> counts the residents observed in class <i>j</i> a year later. We pool the three yearly transitions. Each resident-year counts once: these are <b>descriptive</b> probabilities for the observed sample, not estimates for every creator on YouTube.</p>
 </div>
-<div class="part" data-say="ville4">
+<div class="part">
 <span class="sc">IV · 3</span>
 <h3>The whole city: <i>who changes class in a year?</i></h3>
 </div>
@@ -454,7 +445,7 @@
 <p>The district matrices keep the <b>same class boundaries</b> as the whole city: redoing the ranking inside each district would answer a different question. We only show districts with <b>at least 30 transitions starting in each class</b>, for both measures, so that every row rests on enough residents. Only <b>3 districts out of 15</b> pass this bar: Spectacle, Ludie and Mélodie. The small differences between them should be read with care.</p>
 <p>Ranked by views, residents change class least often in <b>Ludie</b> (15.5% in a year) and most often in <b>Spectacle</b> (18.2%).</p>
 <p class="nb"><a class="nb-link" data-nb="c4_arrondissements" href="#">our analysis</a></p>
-<p>The Outskirts, though, are populated enough to compare more districts. Using the map's numbers, the share of Outskirts residents who move up at least one district in a year ranges from <b>8.2%</b> in Atelier to <b>19.4%</b> in Gazette.</p>
+<p>The Outskirts, though, are populated enough to compare 11 districts with the map's numbers.</p>
 <figure class="chart">
 <figcaption><span class="sc">Figure IV · c</span><b>Leaving the Outskirts, district by district</b></figcaption>
 <div class="plot" data-label="Share of Bottom 50% residents who move up at least one district in a year, by district" id="chClimb4"></div>
@@ -469,7 +460,7 @@
 <p>The biggest change happens <b>between 2016 and 2017</b>. In the 2016 cohort, the number of residents in the city's top 1% falls from <b>565 to just 3</b> in one year. The top classes are more stable in the later cohorts. At the other end, <b>6,473</b> of the <b>28,566</b> residents who started in the bottom half in 2016 end up above the median in 2019. What explains this rise?</p>
 <div class="box">
 <span class="sc">Read with care</span>
-<p>The September 2016 snapshot has far fewer residents than the later ones (58,205, against 107,046 in 2017), and its class boundaries are much lower: the Top 0.1% of salaries starts at around 100 million views in 2016, and around 3.75 billion in 2017.</p>
+<p>The September 2016 snapshot has far fewer residents than the later ones (58,205, against 107,046 in 2017), and its class boundaries are much lower: the Top 0.1% by views starts at around 100 million views in 2016, and around 3.75 billion in 2017.</p>
 </div>
 <p class="nb"><a class="nb-link" data-nb="c4_cohortes" href="#">our analysis</a></p>
 <div class="part" data-say="inondation">
@@ -485,7 +476,7 @@
 <p class="src">Residents who started in the bottom half in 2016 and crossed above the median at least once by 2019, by comparison group. Hover over a bar.</p>
 </figure>
 <p class="nb"><a class="nb-link" data-nb="c4_inondation" href="#">our analysis</a></p>
-<div class="robert-says" data-say="bilan4"><p>My answer: <b>yes, you can climb, but rarely from far down</b>. In a year, more than eight residents in ten keep their class. Those who move up nearly always go to the next district over: out of 142,438 transitions starting in the Outskirts, only 5 reach the Centre, and 416 of the Centre's 432 new residents came from the Heights. And the Centre isn't a sure thing either: more than a quarter of its residents drop out every year.</p></div>
+<div class="robert-says"><p>My answer: <b>yes, you can climb, but rarely from far down</b>. In a year, more than eight residents in ten keep their class. Those who move up nearly always go to the next district over: out of 142,438 transitions starting in the Outskirts, only 5 reach the Centre, and 416 of the Centre's 432 new residents came from the Heights. And the Centre isn't a sure thing either: more than a quarter of its residents drop out every year.</p></div>
 </div>
 <div class="next col">
 <span class="sc">Coming up · Chapter V</span>
@@ -501,8 +492,8 @@
 <div class="orn">✦</div>
 </div>
 <div class="col">
-<div class="robert-says"><p>Youtopia promises that everyone rises through their own work. Here, working means posting videos; succeeding means, first of all, gaining subscribers, so watching the company you work for grow. One question for this chapter: does posting more go with more success, and equally for everyone?</p></div>
-<p>We test this promise in four steps. <b>The residents</b>: who do we follow, and which class are they in? <b>Posting and growing</b>: do residents who post more grow more? <b>Measuring success</b>: what does success mean, beyond subscribers gained? <b>Work versus success</b>: does the work score go with the success score?</p>
+<div class="robert-says"><p>Youtopia promises that everyone rises through their own work. Here, working means posting videos; succeeding means, first of all, gaining subscribers, so watching your fortune grow. One question for this chapter: does posting more go with more success, and equally for everyone?</p></div>
+<p>We test this promise in five steps. <b>The residents</b>: who do we follow, and which class are they in? <b>Posting and growing</b>: do residents who post more grow more? <b>Measuring success</b>: what does success mean, beyond subscribers gained? <b>Measuring work</b>: what does working mean, when all we see is when a resident posts? <b>Work versus success</b>: does the work score go with the success score? A last part looks at residents who stick to one trade.</p>
 <div class="figures">
 <div><div class="n">68,520</div><p>residents tracked in 2017-18: they had at least 10,000 subscribers at the start of the year.</p></div>
 <div><div class="n">+16 <small>→</small> +72%</div><p>median subscriber growth in 2017-18, from residents with no visible video to those posting more than 7 videos a week.</p></div>
@@ -526,12 +517,12 @@
 <div class="hint">Click a district to read its profile · drag to rotate the map</div>
 </div>
 <div class="steps">
-<div class="step" data-step="c5t10"><div class="card"><span class="sc">V · 2</span><h4>The big companies aren't everywhere</h4><p>The height shows the share of each district's residents who are in the city's Top 10%, in 2017-18. <b>Farce</b> has twice the average (20% instead of 10%). At the other end, <b>Concorde</b> has only 2% and <b>Escale</b> 3%.</p><a class="nb-link" data-nb="c5_classes" href="#">our analysis</a></div></div>
+<div class="step" data-step="c5t10"><div class="card"><span class="sc">V · 2</span><h4>The Top 10% doesn't live everywhere</h4><p>The height shows the share of each district's residents who are in the city's Top 10%, in 2017-18. <b>Farce</b> has twice the average (20% instead of 10%). At the other end, <b>Concorde</b> has only 2% and <b>Escale</b> 3%.</p><a class="nb-link" data-nb="c5_classes" href="#">our analysis</a></div></div>
 <div class="step" data-step="c5b50"><div class="card"><span class="sc">V · 3</span><h4>And the Bottom 50%?</h4><p>Now the height shows the share of residents in the Bottom 50%: 64% in Escale and Concorde, only 38% in Farce. The districts don't start from the same place. So to judge a resident, we compare them with others in their district.</p><a class="nb-link" data-nb="c5_classes" href="#">our analysis</a></div></div>
 </div>
 </div>
 <div class="col">
-<div class="part" data-say="publier">
+<div class="part">
 <span class="sc">V · 4</span>
 <h3>Posting and growing: <i>do those who post more grow more?</i></h3>
 </div>
@@ -594,24 +585,14 @@
 </figure>
 <p class="nb"><a class="nb-link" data-nb="c5_qui" href="#">our analysis</a></p>
 <p>That doesn't mean they're failing: it's harder to double your audience when it's already huge, and a resident in the Top 0.1% can't move up a class any more, while a resident in the Bottom 50% can't move down. From here on, we therefore compare <b>the slope</b> of the curves between classes, not their height.</p>
-<p><b>Does volume go with success?</b> Why Spearman and not Pearson? Pearson measures whether the points follow a straight line, and a few extreme values are enough to throw it off. And one resident posted 26,056 videos in 2017-18 when the median is 34, while some grew by more than 10,000%.</p>
-<ul>
-<li><b>Pearson (0.03) would suggest there's no link.</b> Spearman (0.28) shows there is one.</li>
-<li><b>Volume is linked to the success score</b>: 0.31, 0.32 and 0.38 depending on the year. That's a <b>moderate</b> link: posting more goes with more success, but plenty of other things matter.</li>
-<li>The link comes mostly from <b>views per subscriber</b> and <b>growth</b>. With class change it's almost zero (0.08).</li>
-</ul>
-<figure class="chart">
-<figcaption><span class="sc">Figure V · c</span><b>How strong is the link?</b></figcaption>
-<div class="plot" data-label="Correlations between volume, work, growth and success, 2017-18" id="chLinks"></div>
-<p class="src">Correlations for 2017-18 (Spearman, except the first row). 0 = no link, 1 = the two measures rank residents in exactly the same way. Hover over a dot.</p>
-</figure>
+<p><b>Does volume go with success?</b> <b>Volume is linked to the success score</b>: 0.31, 0.32 and 0.38 depending on the year. That's a <b>moderate</b> link: posting more goes with more success, but plenty of other things matter. The link comes mostly from <b>views per subscriber</b> and <b>growth</b>. With class change it's almost zero (0.08).</p>
 <p class="nb"><a class="nb-link" data-nb="c5_lien" href="#">our analysis</a></p>
 <p>Careful: <b>correlation isn't causation.</b> And with more than 40,000 residents a year, even a tiny link would be "statistically significant". So we look at <b>its strength</b>, not its p-value.</p>
-<div class="part" data-say="travail">
+<div class="part">
 <span class="sc">V · 6</span>
-<h3>Work versus success: <i>do those who work more succeed more?</i></h3>
+<h3>Measuring work: <i>the work score</i></h3>
 </div>
-<p>We have a success score. Now we need a <b>work score</b>, built by Jérémy, to compare the two. We can't see the hours spent filming or editing. We only see <b>when a resident posts</b>. So work is measured with three questions:</p>
+<p>We have a success score. Now we need a <b>work score</b> to compare the two. We can't see the hours spent filming or editing. We only see <b>when a resident posts</b>. So work is measured with three questions:</p>
 <table class="ledger stack">
 <thead><tr><th class="sc">Part</th><th class="sc">The question</th><th class="sc">What we measure</th></tr></thead>
 <tbody>
@@ -623,18 +604,24 @@
 <div class="box">
 <span class="sc">Method · the work score</span>
 <p>A <b>break</b> is a silence longer than two weeks <b>and</b> more than five times the resident's usual gap. So a resident who posts once a month isn't "on a break" between two videos.</p>
-<p>As with success, each measure becomes a percentile among residents in the <b>same district</b> and the <b>same year</b>. The three parts have the same weight, and their average is ranked one last time: a score of 80 means "works more than about 80% of comparable residents".</p>
+<p>As with success, each measure becomes a percentile among residents in the <b>same district</b> and the <b>same year</b>. The three parts have the same weight, and their average is ranked one last time:</p>
+<p class="formula">Work = P( ( P<sub>volume</sub> + P<sub>regularity</sub> + P<sub>continuity</sub> ) / 3 )</p>
+<p>A score of 80 means "works more than about 80% of comparable residents".</p>
 <p><b>Who has no score?</b> Residents who posted on fewer than 6 days in the year: you can't talk about a pace with so few dates. They make up 19%. That leaves 35,425, 55,405 and 77,385 residents with both scores, depending on the year.</p>
+</div>
+<p class="nb"><a class="nb-link" data-nb="c5_score_travail" href="#">our analysis</a></p>
+<div class="part">
+<span class="sc">V · 7</span>
+<h3>Work versus success: <i>do those who work more succeed more?</i></h3>
 </div>
 <p><b>Do residents who work more succeed more?</b> Yes, and the three years look alike. The average success score goes from about <b>41</b> for the 10% of residents who work least to <b>62-64</b> for the 10% who work most.</p>
 <p>Even so, <b>working a lot guarantees nothing.</b> The correlation is <b>moderate</b> (0.29 to 0.34), and among the 20% who work the most, about <b>3 residents in 10</b> still have a success score under 50.</p>
 <p class="nb"><a class="nb-link" data-nb="c5_travail" href="#">our analysis</a></p>
 <p><b>Does this hold for every class?</b> All four curves go up. Between the 20% who work least and the 20% who work most, the gap is about <b>20 points in each class</b>. The curves aren't at the same height, because the top classes have a lower score on average, so we compare <b>the slopes</b>.</p>
 <p class="nb"><a class="nb-link" data-nb="c5_travail_classes" href="#">our analysis</a></p>
-<!-- V·7 : notebooks/Histoire/Acte_1.ipynb, partie « Chapitre 5 : Travail et réussite » (cellules 39 à 42) -->
-<div class="part" data-say="specialistes">
-<span class="sc">V · 7</span>
-<h3>Everyone sticks to their trade: <i>does specialising go with more subscribers?</i></h3>
+<div class="part">
+<span class="sc">V · 8</span>
+<h3>Sticking to one trade: <i>does specialising go with more subscribers?</i></h3>
 </div>
 <p>Chapter I showed that residents mostly post in their own district. Here we look at whether those who focus on a single district have more subscribers. We sort each resident by the share of their videos in their main district:</p>
 <table class="ledger stack">
@@ -660,7 +647,7 @@
 <li>It's a <b>link, not a cause</b>: a resident may specialise because they've already found their audience.</li>
 </ul>
 </div>
-<div class="robert-says" data-say="bilan5"><p>The chapter's answer: <b>yes, working more goes with more success, and about equally for every class. But it isn't enough</b>: many very active residents do no better than average.</p></div>
+<div class="robert-says"><p>The chapter's answer: <b>yes, working more goes with more success, and about equally for every class. But it isn't enough</b>: many very active residents do no better than average.</p></div>
 </div>
 <div class="next col">
 <span class="sc">Coming up · Chapter VI</span>
@@ -736,17 +723,20 @@
 <p>Cinémathèque's two labels (<i>Film &amp; Animation</i> and <i>Film and Animation</i>) count as a single district. This measure picks up a change in the mix of videos: we can't pin it to a specific week, or know whether the resident really meant to change.</p>
 </div>
 </div>
-<div class="scrolly" id="scrolly6">
+<div class="scrolly route-scene" id="scrolly6">
 <div class="stage">
-<canvas aria-label="Map of the fifteen districts with the five most common changes of main district" class="map"></canvas>
+<canvas aria-label="Map of the three most common changes of main district" class="map"></canvas>
+<canvas aria-hidden="true" class="route-overlay"></canvas>
 <div aria-hidden="true" class="labels"></div>
-<div class="legend"><span class="sc">Arrows</span><b>Changing main district</b><span class="lsub"></span></div>
+<div class="legend"><span class="sc">Changes of main district</span><b>Confidence → Spectacle</b><span class="lsub"></span></div>
 <aside aria-live="polite" class="info"><button aria-label="Close the profile">×</button><h3></h3><div class="cat"></div><dl></dl></aside>
 <div class="hint">Click a district to read its profile · drag to rotate the map</div>
 </div>
 <div class="steps">
-<div class="step" data-step="moves"><div class="card"><span class="sc">VI · 4</span><h4>Who moves, and where to?</h4><p>In <b>4,260</b> of the 154,181 cases where it can be measured (2.76%), the main district changed. These changes come from 3,977 different residents. The most common: from <b>Confidence</b> to <b>Spectacle</b> (286 times). The arrows show the five most common.</p><a class="nb-link" data-nb="c6_demenagements" href="#">our analysis</a></div></div>
-<div class="step" data-step="moves"><div class="card"><span class="sc">VI · 5</span><h4>Do the ones who move grow more?</h4><p>This number only says how often the change happened. For growth, let's first look at the raw figures: on average, those who switch have a growth of <b>0.2664</b> (in log), against <b>0.2301</b> for those who stay.</p><a class="nb-link" data-nb="c6_demenagements" href="#">our analysis</a></div></div>
+<div class="step" data-step="route-0"><div class="card"><span class="sc">VI · 4</span><h4>Who moves, and where to?</h4><p>In <b>4,260</b> of the 154,181 cases where it can be measured (2.76%), the main district changed. These changes come from 3,977 different residents. The most common: from <b>Confidence</b> to <b>Spectacle</b> (286 times). Scroll to follow the three most frequent routes. The moving dots illustrate each route.</p><a class="nb-link" data-nb="c6_demenagements" href="#">our analysis</a></div></div>
+<div class="step" data-step="route-1"><div class="card"><h4>From Confidence to Atelier</h4><p><b>157 observations</b> go from <i>People &amp; Blogs</i> to <i>Howto &amp; Style</i>.</p></div></div>
+<div class="step" data-step="route-2"><div class="card"><h4>From Spectacle to Ludie</h4><p><b>144 observations</b> go from <i>Entertainment</i> to <i>Gaming</i>.</p></div></div>
+<div class="step" data-step="route-overview"><div class="card"><span class="sc">VI · 5</span><h4>Do the ones who move grow more?</h4><p>This number only says how often the change happened. For growth, let's first look at the raw figures: on average, those who switch have a growth of <b>0.2664</b> (in log), against <b>0.2301</b> for those who stay.</p><a class="nb-link" data-nb="c6_demenagements" href="#">our analysis</a></div></div>
 </div>
 </div>
 <div class="col">
@@ -768,36 +758,50 @@
 </figure>
 <p class="nb"><a class="nb-link" data-nb="c6_changement" href="#">our analysis</a></p>
 <p>The adjusted gap is <b>+0.0096</b> in log growth over 24 weeks. Its 95% confidence interval runs from <b>−0.0033 to +0.0225</b>. All four intervals include zero: the data are compatible with a small disadvantage as well as a gain. We can't say how any particular move would turn out.</p>
-<div class="part" data-say="conclure6">
-<span class="sc">VI · 7</span>
-<h3>What can we <i>conclude?</i></h3>
-</div>
-<table class="ledger stack">
-<thead><tr><th class="sc">Comparison between established residents</th><th class="sc">Adjusted gap (log, 24 weeks)</th><th class="sc">What the comparison tells us</th></tr></thead>
-<tbody>
-<tr><td>Speeding up vs staying steady, with the same number of recent videos</td><td>+0.0245</td><td>Among residents who post the same amount over the same period, those coming from a lower pace then grew faster on average.</td></tr>
-<tr><td>Slowing down vs staying steady, with the same number of recent videos</td><td>−0.0281</td><td>Those coming from a higher pace then grew more slowly on average.</td></tr>
-<tr><td>Changing main district vs keeping it</td><td>+0.0096</td><td>The 95% interval includes zero: the available comparisons don't tell us which way the link goes.</td></tr>
-</tbody>
-</table>
+<div class="box">
+<span class="sc">Read with care</span>
 <p>These results describe past links, not causes. Residents may change pace in response to demand that is already shaping their future growth. The data also depend on which residents and videos were still visible when they were collected. For district changes, the broad labels miss changes within a district, and the adjusted result only applies where enough comparable residents, both switchers and stayers, were observed.</p>
-<div class="robert-says" data-say="bilan6"><p>Daring pays off a little. With the same number of videos, those who speed up grow a bit faster and those who slow down a bit slower. As for moving to another district, my registers can't settle it.</p></div>
+</div>
+<div class="robert-says"><p>Daring pays off a little. With the same number of videos, those who speed up grow a bit faster and those who slow down a bit slower.</p></div>
 </div>
 <div class="next col">
-<span class="sc">Coming up · Chapter VII</span>
-<p>And the ones who slow down until they stop? Discouragement.</p>
+<span class="sc">Coming up · Verdict</span>
+<p>So, after six chapters: is Youtopia a meritocracy?</p>
+</div>
+</section>
+<!-- ================= VERDICT ================= -->
+<section id="verdict">
+<div class="chapter-head col" data-say="verdict">
+<div class="num">Verdict</div>
+<h2>Is Youtopia <i>a meritocracy?</i></h2>
+<div class="orn">✦</div>
+</div>
+<div class="col">
+<div class="robert-says"><p>The tour is over. Let's go back to the promise we heard on arrival: here, anyone can make it. Here is what my registers say, chapter by chapter.</p></div>
+<table class="ledger stack verdict">
+<thead><tr><th class="sc">Chapter</th><th class="sc">What we found</th></tr></thead>
+<tbody>
+<tr><td><a href="#ch1">I · The founding</a></td><td>From a distance, the city is varied: as diverse as 10.3 districts of the same size, and residents who stick to their trade.</td></tr>
+<tr><td><a href="#ch2">II · Mélodie</a></td><td>Up close, it's very unequal: the top 1% holds 41% of subscribers and takes 46% of salaries.</td></tr>
+<tr><td><a href="#ch3">III · Zooming out</a></td><td>It's the same in every district: the top 10% holds 59 to 79% of subscribers, and the biggest salaries go to TV channels, labels and kids' brands.</td></tr>
+<tr><td><a href="#ch4">IV · The social ladder</a></td><td>You can climb, but one floor at a time: more than eight residents in ten keep their class each year.</td></tr>
+<tr><td><a href="#ch5">V · Work and success</a></td><td>Working more goes with more success, about equally in every class, but guarantees nothing.</td></tr>
+<tr><td><a href="#ch6">VI · Daring</a></td><td>Speeding up goes with a little more growth; for changing district, we can't tell.</td></tr>
+</tbody>
+</table>
+<p><b>Our verdict: partly.</b> The doors aren't closed: working more goes with more success, and residents do climb. But they climb slowly, one class at a time, while in every district a small top holds most of the fortune. And my register only sees residents who passed 10,000 subscribers and were still here in 2019: those who tried and gave up are invisible, so the real city is probably harsher.</p>
+<p>These are links observed in the past, not causes.</p>
+<div class="robert-says"><p>Youtopia or Dystopiada? A bit of both, I'm afraid. Thank you for the visit, and say hello to my cousin West!</p></div>
 </div>
 </section>
 <section class="col sources" id="sources">
 <span class="sc">Sources</span>
-<p>Every number in this story comes from the Dataholics team's notebooks, filed by chapter in <i>notebooks/Histoire</i>: <i>Acte_1.ipynb</i> (prologue and chapters I to III: residents, districts, diversity, "equivalent" residents, top 1% of each district), <i>Acte_3.ipynb</i> (chapters II and III: 2018 classes, Gini, Lorenz curve, top 10%, millionaires and billionaires, the city without its top 1%), <i>Chapter_4.ipynb</i> (chapter IV: moves from one class to another between September 2016 and September 2019, by district and by starting year), <i>Chapitre_5.ipynb</i> (chapter V: volume, growth, success and work scores; part V·7 on specialists comes from <i>Acte_1.ipynb</i>) and <i>Chapitre_6.ipynb</i> (chapter VI: changes of pace and of main district). The text of chapters IV, V and VI draws on the comments in these notebooks. The "road to the Centre" map in chapter IV (and figures IV·b and IV·c) uses the numbers from the chapter 4 interactive figure (<i>story.html</i>): the same 284,116 transitions as the notebook, with the Middle 40% split into two districts (50-75 and 75-90%) and the top 1% merged into one. The class table in the prologue comes from our story document. The classes by district in chapter V (maps V·2 and V·3) and the intervals in figures VI·b and VI·c are the numbers written on the figures in these notebooks. The exact shares of 2006 and 2018 arrivals, the points on Mélodie's Lorenz curve and the citywide top 1% come from cells run separately for the site; the "our analysis" links show them.</p>
-<p>The residents are the 136,470 channels in the channels file (prologue and chapter I). Salaries are views from October 2018 to September 2019, and the 2018 classes cover the 120,866 channels tracked that year (chapters II and III). Chapter V follows, each year from October 2016 to September 2019, the channels that had at least 10,000 subscribers at the start of the year; chapter VI compares 12-week blocks at six dates, from July 2016 to January 2019.</p>
-<p>Data: M. Horta Ribeiro and R. West, <i>YouNiverse: Large-Scale Channel and Video Metadata from English-Speaking YouTube</i>, ICWSM 2021, doi:10.5281/zenodo.4650046. The Gini for Switzerland (≈ 0.33) is the order of magnitude quoted in our notebook.</p>
+<p>To check any number, refer to our notebook, <i>Youtopia.ipynb</i>, and to the YouNiverse data (M. Horta Ribeiro and R. West, ICWSM 2021, doi:10.5281/zenodo.4650046).</p>
 </section>
 <footer>Youtopia · Dataholics team · EPFL, CS-401</footer>
-<!-- ================= ROBERT EST ================= -->
-<div aria-label="Robert Est, prefect of Youtopia: show or hide his message" id="robert" role="button" tabindex="0"></div>
-<div aria-live="polite" id="bubble"><span class="who">Robert Est, prefect</span><span id="say"></span></div>
+<!-- ================= ROBERT EAST ================= -->
+<div aria-label="Robert East, prefect of Youtopia: show or hide his message" id="robert" role="button" tabindex="0"></div>
+<div aria-live="polite" id="bubble"><span class="who">Robert East, prefect</span><span id="say"></span></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script src="js/story.js" type="module"></script>
 <script src="js/analyse.js" type="module"></script>

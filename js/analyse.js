@@ -1,6 +1,6 @@
-// Liens « notre analyse » : un clic ouvre une fenêtre qui montre les cellules du notebook (code + sorties),
-// présentées comme dans l'éditeur de notebook de VS Code. Les données viennent de js/analyses.js
-// (cellules de notebooks/Histoire/Acte_1, Acte_3, Chapter_4, Chapitre_5 et Chapitre_6, et quelques cellules lancées à part pour le site).
+// "our analysis" links: a click opens a window that shows the cells of the final notebook Youtopia.ipynb (code + outputs),
+// presented like the VS Code notebook editor. The data come from js/analyses.js (tools/make_analyses.py).
+// The example button of the prologue (data-nb="ada") opens a small "break slide" about Ada Lovelace instead.
 import { ANALYSES } from './analyses.js';
 import { CANTONS } from './data.js';
 
@@ -27,13 +27,29 @@ function build(){
 }
 function close(){ dlg.classList.remove('on'); document.documentElement.classList.remove('nbopen'); if (lastFocus) lastFocus.focus(); }
 
+// the prologue's example button: a break slide, like the ones of our ADA lectures
+const ADA = `<div class="nbada">
+  <blockquote>“We may say most aptly that the Analytical Engine weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves.”<cite>Ada Lovelace, 1843</cite></blockquote>
+  <p>In 1843, Ada Lovelace published what is often called the first computer program. Almost two centuries later, ADA weaves YouTube into a city.</p>
+  <p class="nbnote">The other “our analysis” buttons open our notebook, with the code and the results behind each number.</p></div>`;
+function openAda(){
+  if (!dlg) build();
+  dlg.querySelector('h3').textContent = 'Break time';
+  dlg.querySelector('.nbfile').textContent = 'Break';
+  dlg.querySelector('.nbbody').innerHTML = ADA;
+  dlg.querySelector('.nbbody').scrollTop = 0;
+  dlg.classList.add('on'); document.documentElement.classList.add('nbopen');
+  dlg.querySelector('.nbclose').focus();
+}
+
 function open(key){
+  if (key === 'ada') return openAda();
   const a = ANALYSES.keys[key]; if (!a) return;
   if (!dlg) build();
   dlg.querySelector('h3').textContent = a.title;
-  // onglet : le ou les notebooks d'où viennent les cellules (notebooks/Histoire/Acte_1.ipynb, Acte_3.ipynb)
-  const files = [...new Set(a.cells.map(id => ANALYSES.cells[id].nb).filter(f => f.endsWith('.ipynb')))];
-  dlg.querySelector('.nbfile').textContent = files.length ? files.join(' · ') : 'cell for the site';
+  // tab: the file the cells come from (Youtopia.ipynb, or story.html for the map of chapter IV)
+  const files = [...new Set(a.cells.map(id => ANALYSES.cells[id].nb))];
+  dlg.querySelector('.nbfile').textContent = files.join(' · ');
   let section = '';
   const body = dlg.querySelector('.nbbody');
   body.innerHTML = LEGEND + (a.hl ? `<p class="nbhl">Mélodie = <b>${a.hl}</b> in the notebook: its row is highlighted.</p>` : '') + a.cells.map(id => {
